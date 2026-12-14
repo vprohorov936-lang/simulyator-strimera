@@ -246,6 +246,26 @@ i.npc{font-style:normal;font-size:9.5px;font-weight:900;color:#02121c;background
 html.perf *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.perf{--glass:rgba(6,12,26,.88)}
 html.perf #lifeBar button{background:rgba(6,14,30,.86)}
+html.perf [data-q="cine"],html.perf [data-q="ultra"],html.perf [data-sv="q:cine"],html.perf [data-sv="q:ultra"],html.perf [data-sv="res:1440"],html.perf [data-sv="res:2160"]{display:none!important}
+html.perf .seg.s6{grid-template-columns:repeat(4,1fr)}
+/* ===== 3.7: ситуации на стриме, суперчаты, видео, блогеры ===== */
+#sitCard{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:min(360px,calc(100% - 20px));z-index:6;border-radius:14px;border:1px solid var(--neo);background:rgba(6,12,26,.94);box-shadow:0 8px 30px rgba(0,0,0,.6),0 0 18px rgba(39,211,255,.35);padding:9px 10px 0;overflow:hidden;animation:sitIn .25s ease-out}
+#sitCard[hidden]{display:none}
+@keyframes sitIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translateX(-50%)}}
+#sitCard .sh{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:800;line-height:1.3}#sitCard .sh b{font-size:22px}
+#sitCard .sb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 9px}#sitCard .sb button{flex:1 1 auto;min-height:36px;border-radius:10px;border:1px solid var(--ln2);background:linear-gradient(180deg,rgba(43,123,255,.35),rgba(10,22,44,.9));color:#fff;font-size:12px;font-weight:800;padding:4px 8px}
+#sitCard .sb button:active{transform:scale(.96)}
+#sitCard .sbar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#27d3ff,#ffc94d);width:100%}
+#sitCard.go .sbar{animation:sitBar 8s linear forwards}@keyframes sitBar{from{width:100%}to{width:0}}
+@media (orientation:landscape) and (max-height:540px){#sitCard{position:fixed;top:auto;bottom:8px;left:calc(8px + env(safe-area-inset-left));transform:none;width:min(330px,38vw);right:auto;animation:none;z-index:30}}
+@media (min-width:760px) and (min-aspect-ratio:11/10) and (min-height:541px){#sitCard{top:70px}}
+#chatBody .ln.sc{display:flex;flex-direction:column;gap:2px;border-radius:8px;padding:5px 8px;background:linear-gradient(90deg,rgba(255,201,77,.28),rgba(255,140,40,.12));border-left:3px solid #ffc94d}
+#chatBody .ln.sc .scA{font-weight:900;color:#ffd166;font-size:12px}#chatBody .ln.sc .scM{font-size:12.5px}
+.card.mom{cursor:pointer;align-items:center}.card.mom input{width:22px;height:22px;flex:none;accent-color:#27d3ff;margin-right:2px}
+.vopt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.vopt button{flex:1 1 auto;min-height:36px;border-radius:10px;border:1px solid var(--ln);background:rgba(12,24,46,.9);color:var(--tx);font-size:12px;font-weight:700;padding:5px 8px;text-align:left}.vopt button small{color:var(--mut);font-weight:600}.vopt button.on{border-color:var(--neo);background:rgba(39,211,255,.18)}
+.relb{margin:6px 0 4px;font-weight:800;font-size:13px}.npcA{display:grid;gap:6px;margin:8px 0}
+span.lv{font-size:9.5px;font-weight:900;color:#fff;background:#ff2f55;border-radius:5px;padding:1px 5px;vertical-align:middle}
+.dcs button span{white-space:nowrap}
 
 </style></head><body>
 <div id="splash"><div class="sp"><img src="icon-192.png" alt=""><div class="t">СИМУЛЯТОР<small>СТРИМЕРА</small></div><div class="b"><i></i></div></div></div>
@@ -259,7 +279,7 @@ html.perf #lifeBar button{background:rgba(6,14,30,.86)}
    <div class="bar"><i class="m" id="bM"></i><span><em>😊 Настроение</em><b id="tM"></b></span></div>
   </div>
  </header>
- <div id="view"><canvas id="c"></canvas><div id="liveTag">OFF</div><div id="fpsB" hidden></div><div id="goal"><div class="gt"><span>🎯 Цель: <b id="gN"></b></span><span id="gP"></span></div><div class="gb2"><i id="gBar"></i></div></div><div id="alert"></div><div id="warn" hidden>ЭНЕРГИЯ НА ИСХОДЕ! ПОСПИ!</div><div id="noGL"></div><div id="lifeBar" hidden><button data-life="pc" aria-label="За компьютер">🖥️<span>ПК</span></button><button data-life="bed" aria-label="Спать">🛏️<span>СОН</span></button><button data-life="fridge" aria-label="Холодильник">🧊<span>ЕДА</span></button><button data-life="door" aria-label="Дверь">🚪<span>ДВЕРЬ</span></button><button data-life="cam" id="lbCam" aria-label="Камера">🎥<span>КАМЕРА</span></button></div></div>
+ <div id="view"><canvas id="c"></canvas><div id="liveTag">OFF</div><div id="fpsB" hidden></div><div id="goal"><div class="gt"><span>🎯 Цель: <b id="gN"></b></span><span id="gP"></span></div><div class="gb2"><i id="gBar"></i></div></div><div id="alert"></div><div id="warn" hidden>ЭНЕРГИЯ НА ИСХОДЕ! ПОСПИ!</div><div id="noGL"></div><div id="sitCard" hidden></div><div id="lifeBar" hidden><button data-life="pc" aria-label="За компьютер">🖥️<span>ПК</span></button><button data-life="bed" aria-label="Спать">🛏️<span>СОН</span></button><button data-life="fridge" aria-label="Холодильник">🧊<span>ЕДА</span></button><button data-life="door" aria-label="Дверь">🚪<span>ДВЕРЬ</span></button><button data-life="cam" id="lbCam" aria-label="Камера">🎥<span>КАМЕРА</span></button></div></div>
  <div id="chat"><div class="ct">💬 ЧАТ</div><div id="chatBody"></div></div>
  <section id="ctrl">
   <main id="panel">
@@ -924,7 +944,156 @@ function importSave(file){const r=new FileReader();r.onload=()=>{try{const j=JSO
 function wxPick(){const m=new Date().getMonth(),r=Math.random();return (m===11||m<2)?(r<.4?'snow':r<.5?'rain':'clear'):(r<.3?'rain':'clear')}
 function wxApply(){if(W&&W.weather)W.weather(S.L.wx||'clear')}
 
-window.__saveNow=()=>{try{save()}catch(e){}};const GAME_VER='3.6';
+window.__saveNow=()=>{try{save()}catch(e){}};const GAME_VER='3.7';
+
+/* ================== V3.7: СТРИМЫ 2.0, ВИДЕО И SHORTS, 36 БЛОГЕРОВ, ВНЕШНОСТЬ ================== */
+/* ---------- зрители с характерами и живой чат ---------- */
+const VT={
+ fan:{c:'#6be39a',w:5,n:['Кира_фан','Асик_KZ','Lena_love','Dimon228','Мадина_💜','Tomik','Alina_x','Санёк_007','Ержан','Polina'],m:['{n}, ты лучший!','смотрю каждый стрим','обожаю эти эфиры','привет из {city}!','давай ещё катку','поставил лайк ❤️','{n} красавчик','наконец-то стрим!','топ контент','с работы смотрю 😅']},
+ troll:{c:'#ff6b6b',w:1.3,n:['Toxik_Pro','Hater3000','NoobSlayer','Злой_Дед','Анон_404'],m:['скучно...','ну и нуб','{g} для детей','отписка','стример спит?','кто это вообще','ну и графика','скип']},
+ joke:{c:'#ffb066',w:2,n:['Шутник','Kekw_Man','Ржака_99','Мемолог','Бублик'],m:['мой кот играет лучше 🐈','ахаха','кто заказал пиццу? 🍕','{n} в прошлой жизни был {anim}','я не смеюсь, я плачу 😂','это было легендарно','где мой лут','загрузка мозга 3%...']},
+ newb:{c:'#7fc8ff',w:1.5,n:['first_time','Новичок_Ваня','Guest4821','Айдос','Мила_new'],m:['привет, я новенький','а что за игра?','как подписаться?','во сколько стримы?','первый раз тут 👋','круто, остаюсь']},
+ critic:{c:'#c9a4ff',w:1,n:['Эксперт_ПК','Критик','ProAnalyst','Звукарь'],m:['звук тихий','поставь графику выше','микрофон шумит','в {g} надо иначе','камера мыльная','норм, но можно лучше']},
+ q:{c:'#9fd3ff',w:1.5,n:['Любопытный','Вопросник','Zhanna_Q','Бекзат'],m:['какой у тебя комп?','откуда ты?','во что потом играем?','как стать стримером?','какая мышка?','сколько часов в {g}?']},
+ rich:{c:'#ffd166',w:.4,n:['Олигарх','Golden_Boy','Мистер_Доллар'],m:['держи на развитие 💸','за этот момент — заслужил','кто богатый? я богатый 😎']}};
+const VTK=Object.keys(VT),CITY=['Алматы','Астаны','Москвы','Минска','Ташкента','Бишкека','Киева','Баку','Тбилиси','Усть-Каменогорска','Караганды','Шымкента'],ANIM=['пингвин','кот','босс','танк','ниндзя','робот'];
+const vtPick=()=>{let r=Math.random()*VTK.reduce((a,k)=>a+VT[k].w,0);for(const k of VTK){r-=VT[k].w;if(r<=0)return k}return 'fan'};
+const fillT=t=>t.replace('{n}',S.nick).replace('{g}',GAMES[S.game].n).replace('{city}',pick(CITY)).replace('{anim}',pick(ANIM));
+function chat2(k,name,text){const v=VT[k];const b=$('chatBody');if(!b)return;const d=document.createElement('div');d.className='ln vt-'+k;const n=document.createElement('b');n.textContent=name;n.style.color=v.c;d.appendChild(n);d.appendChild(document.createTextNode(': '+text));b.appendChild(d);while(b.children.length>50)b.firstChild.remove();b.scrollTop=b.scrollHeight;V3.feed.push({n:name,t:text});if(V3.feed.length>6)V3.feed.shift();if(W&&W.chat)W.chat()}
+function superChat(name,amt,msg){const b=$('chatBody');if(!b)return;const d=document.createElement('div');d.className='ln sc';d.innerHTML='<span class="scA">💎 '+hx(name)+' · '+fmt(amt)+CUR+'</span><span class="scM">'+hx(msg)+'</span>';b.appendChild(d);b.scrollTop=b.scrollHeight}
+
+/* ---------- ситуации на стриме с выбором реакции ---------- */
+const SIT={
+ troll:{i:'😈',t:x=>x.who+' пишет гадости в чате',ch:[['🔨 Забанить',x=>{fx(2,5,0);return 'Тролль забанен, чат доволен'}],['😂 Пошутить',x=>{if(S.up.hum>=1&&Math.random()<.5+.15*S.up.hum){fx(1,12,gain(.004,1));moment('😂','Затроллил тролля',6);return 'Шутка зашла — чат в восторге!'}fx(-1,-5,0);return 'Шутка не зашла…'}],['🙈 Игнорировать',x=>{fx(0,-6,0);return 'Тролль продолжает…'}]]},
+ argue:{i:'⚔️',t:x=>'В чате спор: '+x.a+' против '+x.b+' — кто круче',ch:[['🕊️ Успокоить',x=>{fx(3,5,0);return 'Все помирились'}],['🔥 Подлить масла',x=>{fx(-4,10,0);st.v*=1.15;moment('🔥','Жаркий спор в чате',5);return 'Чат кипит, зрителей больше!'}],['🎮 Сменить тему',x=>{fx(0,1,0);return 'Тема закрыта'}]]},
+ ask:{i:'💎',t:x=>'Суперчат '+fmt(x.sum)+CUR+' от '+x.who+': «'+x.q+'»',ch:[['💬 Ответить честно',x=>{fx(3,6,gain(.003,1));return 'Зрители оценили честность'}],['😄 Отшутиться',x=>{fx(0,S.up.hum?9:3,0);return 'Чат смеётся'}]]},
+ raid:{i:'🚀',t:x=>'Рейд от NPC '+x.npc+': +'+fmt(x.v)+' зрителей!',ch:[['👋 Тепло встретить',x=>{fx(2,8,gain(.01,2));relAdd(x.npc,8);moment('🚀','Рейд от '+x.npc,7);return 'Новые зрители остаются!'}],['▶️ Играть дальше',x=>{fx(0,2,gain(.003,1));return 'Часть рейда ушла'}]]},
+ fail:{i:'💀',t:x=>'Эпичный провал в '+GAMES[S.game].n+'!',ch:[['😂 Посмеяться над собой',x=>{fx(2,10,0);moment('💀','Смешной провал',6);return 'Самоирония — топ!'}],['😡 Разозлиться',x=>{fx(-3,-4,0);if(Math.random()<.35){moment('😡','Ярость на стриме',8);return 'Этот момент разлетится…'}return 'Чат напрягся'}]]},
+ clutch:{i:'🏆',t:x=>'Невероятный момент в '+GAMES[S.game].n+'!',ch:[['🎬 Отметить для клипа',x=>{fx(1,8,0);moment('🏆','Невероятный момент',9);return 'Момент сохранён для видео!'}],['🙏 Поблагодарить чат',x=>{fx(2,6,0);return 'Чат счастлив'}]]},
+ newb:{i:'👋',t:x=>x.who+' впервые на стриме и стесняется',ch:[['🤗 Поприветствовать',x=>{fx(2,4,rint(1,3));return x.who+' подписался!'}],['➡️ Не заметить',x=>{fx(0,0,0);return 'Новичок тихо ушёл'}]]},
+ tech:{i:'🎙️',t:x=>'Микрофон начал фонить!',ch:[['🔧 Быстро починить (−3 энергии)',x=>{S.energy=Math.max(0,S.energy-3);fx(1,3,0);return 'Звук снова чистый'}],['🤷 Играть так',x=>{fx(-1,-7,0);return 'Чат жалуется на звук'}]]},
+ mod:{i:'🛡️',t:x=>x.who+' помогает в чате и банит спам',need:()=>(S.L.mods||0)<3,ch:[['🛡️ Сделать модератором',x=>{S.L.mods=(S.L.mods||0)+1;fx(2,4,0);return x.who+' теперь модератор ('+S.L.mods+'/3)'}],['🙏 Сказать спасибо',x=>{fx(1,3,0);return 'Чат оценил'}]]},
+ dare:{i:'🎯',t:x=>'Чат требует челлендж: '+x.c,ch:[['✅ Принять (−5 энергии)',x=>{S.energy=Math.max(0,S.energy-5);fx(1,12,0);moment('🎯','Челлендж: '+x.c,7);return 'Челлендж выполнен!'}],['❌ Отказаться',x=>{fx(0,-3,0);return 'Чат разочарован'}]]}};
+const DARES=['играть одной рукой','без звука 1 минуту','говорить только шёпотом','каждое убийство — танец','играть с закрытым глазом'];
+function fx(rep,vibe,subs){const L=S.L;L.rep=clamp((L.rep==null?50:L.rep)+rep,0,100);if(st&&st.L)st.L.vibe=clamp((st.L.vibe||50)+vibe,0,100);if(subs>0)S.subs+=subs}
+function moment(i,d,h){if(!st||!st.L)return;const m=st.L.moms||(st.L.moms=[]);m.push({i:i,d:d,h:clamp(h+rint(-1,1),1,10),g:S.game,day:S.day});if(m.length>8)m.shift()}
+let sitCur=null,sitT=0;
+function sitShow(k,x){if(!st||sitCur)return;const s=SIT[k];if(!s||(s.need&&!s.need()))return;sitCur={k:k,x:x};const el=$('sitCard');if(!el)return;
+ el.innerHTML='<div class="sh"><b>'+s.i+'</b><span>'+hx(s.t(x))+'</span></div><div class="sb">'+s.ch.map((c,i)=>'<button data-sit="'+i+'">'+hx(c[0])+'</button>').join('')+'</div><i class="sbar"></i>';el.hidden=false;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');clearTimeout(sitT);sitT=setTimeout(()=>sitPick(s.ch.length-1,true),8000);SFX.chat&&SFX.chat()}
+function sitPick(i,auto){if(!sitCur)return;const s=SIT[sitCur.k],r=s.ch[i][1](sitCur.x);const el=$('sitCard');if(el){el.hidden=true;el.classList.remove('go')}clearTimeout(sitT);if(st&&st.L)st.L.sits=(st.L.sits||0)+1;S.L.cnt.react=(S.L.cnt.react||0)+(auto?0:1);alertLine(s.i+' '+r);chat('', (auto?'⏱ ':'')+s.i+' '+r,'s');sitCur=null;hud()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sit]');if(b)sitPick(+b.dataset.sit)});
+function sitRoll(){if(!st||!st.L||sitCur||st.t<6||st.t>54)return;const x=st.L;if((x.nextSit||0)>st.t)return;x.nextSit=st.t+rint(12,18);
+ const ks=['troll','argue','ask','fail','clutch','newb','tech','mod','dare'];let k=pick(ks);const L=S.L;if(k==='troll'&&(L.mods||0)>0&&Math.random()<.3*(L.mods)){chat('','🛡️ Модератор забанил тролля','s');return}
+ const tn=pick(VT.troll.n),fan=pick(VT.fan.n);
+ if(x.raidN&&!x.raidDone){x.raidDone=1;const add=Math.round(st.v*rnd(.4,.9)+20);st.v+=add;st.peak=Math.max(st.peak,st.v);return sitShow('raid',{npc:x.raidN,v:add})}
+ if(k==='ask'){const sum=Math.round(rnd(40,150)*(1+curL()/15)/10)*10;S.money+=sum;S.stats.donations++;S.stats.donSum+=sum;x.dons++;superChat(pick(VT.rich.n.concat(VT.q.n)),sum,pick(VT.q.m.map(fillT)));if(W)W.donate(sum);moment('💎','Суперчат '+fmt(sum)+CUR,4+Math.min(5,Math.floor(sum/200)))
+  return sitShow('ask',{sum:sum,who:pick(VT.q.n),q:fillT(pick(VT.q.m))})}
+ sitShow(k,{who:k==='mod'?fan:k==='newb'?pick(VT.newb.n):tn,a:pick(VT.fan.n),b:pick(VT.critic.n),c:pick(DARES)})}
+function vibeMul(k){if(!st||!st.L)return 1;const v=st.L.vibe==null?50:st.L.vibe,r=S.L.rep==null?50:S.L.rep;if(k==='don')return .7+v/100*.6;if(k==='view')return .88+v*.0024;if(k==='sub')return .8+r/250;return 1}
+function chatTick(){if(!st||!st.L)return;if(Math.random()<.5){const k=vtPick(),v=VT[k];let t=fillT(pick(v.m));if(Math.random()<.25)t=pick(GPH[S.game]);chat2(k,pick(v.n),t)}
+ if(Math.random()<.012*(1+curL()/40)){const amt=Math.round(rnd(100,600)*(1+curL()/12)/10)*10;S.money+=amt;S.stats.donations++;S.stats.donSum+=amt;st.L.dons++;superChat(pick(VT.rich.n),amt,fillT(pick(VT.rich.m)));if(W)W.donate(amt);moment('💎','Супердонат '+fmt(amt)+CUR,5+Math.min(4,Math.floor(amt/500)));say('donbig')}
+ sitRoll()}
+
+/* ---------- видео, Shorts и площадки ---------- */
+const PLAT={vh:{n:'ВидеоХаб',i:'▶️',long:1,short:1,vir:1,rpmL:45,rpmS:5,sub:1},ct:{n:'КликТок',i:'🎵',long:0,short:1,vir:1.8,rpmL:0,rpmS:3,sub:.7},sg:{n:'Снапграм',i:'📸',long:0,short:1,vir:1.2,rpmL:0,rpmS:4,sub:1.1}};
+const VTIME=[['🌅 Утро',{vh:.8,ct:.9,sg:1}],['☀️ День',{vh:1,ct:1,sg:1}],['🌆 Вечер',{vh:1.3,ct:1.25,sg:1.2}],['🌙 Ночь',{vh:.7,ct:1.1,sg:.8}]];
+const COVERS=[['😱 Эмоция',{s:1.15,l:1.1}],['🔤 Крупный текст',{s:1,l:1.2}],['🎮 Кадр из игры',{s:1.05,l:1}]];
+function vTitles(ms){const m=ms[0],g=GAMES[m.g].n;return [['честный',m.d+' в '+g,1,0],['кликбейт','ВЫ НЕ ПОВЕРИТЕ, ЧТО СЛУЧИЛОСЬ В '+g.toUpperCase()+'!!!',1.35,-3],['смешной',pick(['Когда ','Тот самый ','POV: '])+m.d.toLowerCase()+' 😂',1.15,1]]}
+const VCOM={good:['легенда 🔥','пересмотрел 5 раз','этот момент 😂','подписался!','автор, ещё!','лучшее видео','шедевр','как ты это сделал?!'],mid:['норм','смешно','лайк','ну такое','было бы круче со звуком','жду продолжения'],bait:['кликбейт…','где обещанное?','название врёт 😒','отписка за кликбейт']};
+function vNew(sel,tp,ti,cov,pl,tm){const L=S.L;const ms=sel.map(i=>L.moms[i]);const hype=ms.reduce((a,m)=>a+m.h,0)/ms.length+(tp==='long'?ms.length*.4:0);const T=vTitles(ms)[ti];const P=PLAT[pl];
+ const tr=L.trend&&ms.some(m=>m.g===L.trend.g)?1.5:1;const base=(S.subs*(tp==='long'?.35:.6)+120)*(hype/5)*T[2]*COVERS[cov][1][tp==='long'?'l':'s']*VTIME[tm][1][pl]*tr*(L.team.ed?1.2:1)*rnd(.6,1.4)*(1+.25*L.pres);
+ const vir=Math.random()<(.03+hype*.008)*P.vir*(T[3]<0&&hype<6?.6:1);const pot=Math.round(base*(vir?rnd(8,30):1));
+ const v={id:Date.now()%1e9+rint(0,999),tp:tp,pl:pl,title:T[1],tk:T[0],cov:cov,tm:tm,day:S.day,moms:ms.map(m=>m.i+' '+m.d),hype:Math.round(hype*10)/10,pot:pot,vir:vir,views:0,likes:0,com:0,subs:0,rev:0,age:0,cm:[]};
+ sel.slice().sort((a,b)=>b-a).forEach(i=>L.moms.splice(i,1));if(T[3])S.L.rep=clamp((S.L.rep==null?50:S.L.rep)+T[3],0,100);L.vids.unshift(v);if(L.vids.length>60)L.vids.length=60;L.cnt.vids=(L.cnt.vids||0)+1;vGrow(v,.35);return v}
+function vGrow(v,f){const P=PLAT[v.pl];const add=Math.round(v.pot*f);if(add<=0)return;v.views+=add;const lr=v.tk==='кликбейт'&&v.hype<6?.025:rnd(.045,.085);v.likes+=Math.round(add*lr);v.com+=Math.max(0,Math.round(add*.006));
+ const ns=Math.round(add*(v.tp==='long'?.008:.004)*P.sub*vibeMulRep());v.subs+=ns;S.subs+=ns;
+ const mon=S.subs>=1000;const rev=mon?Math.round(add/1000*(v.tp==='long'?P.rpmL:P.rpmS)*(1+curL()/50)):0;if(rev>0){v.rev+=rev;S.money+=rev;ledger('Видео: '+v.title.slice(0,24),rev)}
+ const pool=v.tk==='кликбейт'&&v.hype<6?VCOM.bait.concat(VCOM.mid):v.hype>=7?VCOM.good:VCOM.good.concat(VCOM.mid);while(v.cm.length<Math.min(6,1+Math.floor(Math.log10(v.views+1)*1.5)))v.cm.push([pick(VT.fan.n.concat(VT.joke.n,VT.critic.n)),pick(pool)]);
+ S.L.cnt.vViews=(S.L.cnt.vViews||0)+add;if(v.vir&&!v.virSaid&&v.views>v.pot*.3){v.virSaid=1;S.L.cnt.viral=(S.L.cnt.viral||0)+1;Lq('msg:'+encodeURIComponent('🔥 Видео стало вирусным!')+':'+encodeURIComponent('«'+v.title+'» — уже '+big(v.views)+' просмотров на '+P.n+'.'));say('viral',1)}}
+const vibeMulRep=()=>.8+(S.L.rep==null?50:S.L.rep)/250;
+function vDay(){S.L.vids.forEach(v=>{if(v.age<8){v.age++;vGrow(v,.4*Math.pow(.55,v.age-1))}});const wk=wkOf(S.day);if(!S.L.trend||S.L.trend.wk!==wk)S.L.trend={wk:wk,g:pick(Object.keys(GAMES))}}
+setInterval(()=>{if(!inGame||!S.L||!S.L.vids)return;let ch=0;S.L.vids.forEach(v=>{if(v.age===0&&v.views<v.pot*.6){vGrow(v,.025);ch=1}});if(ch&&tab==='Vid')paintL('Vid')},5000);
+
+/* ---------- 36 блогеров: характеры, дружба, соперничество ---------- */
+const NPCX=[['Ночной_Ворон','🦅','rad','серьёзный','Стримит RP до утра'],['Сахарок','🍬','mc','добрый','Уютные стримы и котики'],['TurboAsh','⚡','gta','дерзкий','Гонки и хаос'],['Мира_Плей','🌸','mc','весёлый','Строит замки'],['ClutchKing','👑','cs2','дерзкий','Клатчи 1 против 5'],['Дед_Геймер','🧓','ets','спокойный','Дальнобой и истории'],['ByteGirl','💻','cs2','серьёзный','Аналитика и тактика'],['Пончик','🍩','gta','весёлый','Смешные фейлы'],['Shadow_Kz','🌑','rad','хитрый','Интриги на сервере'],['Арман_Live','🎙️','cs2','добрый','Общение с чатом'],['Лиса_Алиса','🦊','rad','хитрый','РП-аферы'],['Танкист','🪖','ets','спокойный','Огромные грузы'],['NeoNinja','🥷','gta','дерзкий','Трюки на байке'],['Кекс','🧁','mc','весёлый','Хардкор-выживание'],['Professor_X','🧠','cs2','серьёзный','Обучающие стримы'],['Bulka','🥐','mc','добрый','Детские миры'],['Rage_Max','😤','cs2','токсичный','Горит на каждом раунде'],['Звёздочка','⭐','gta','весёлый','Ролевые сценки'],['Маршал','🚔','rad','серьёзный','Играет за полицию'],['Kaz_Trucker','🚚','ets','спокойный','Казахстанские дороги'],['Вайб','🎧','gta','добрый','Музыка и вайб'],['Toxa','☠️','cs2','токсичный','Провокации'],['Снежок','☃️','mc','спокойный','Зимние карты'],['Gamerka','🎀','rad','весёлый','Свадьбы на сервере']];
+const CHR={'добрый':{i:'😊',w:1.3},'весёлый':{i:'😄',w:1.2},'спокойный':{i:'😌',w:1.1},'серьёзный':{i:'🧐',w:1},'хитрый':{i:'😏',w:.9},'дерзкий':{i:'😎',w:.8},'токсичный':{i:'🤬',w:.5}};
+const NCH0=['хитрый','спокойный','весёлый','спокойный','весёлый','спокойный','дерзкий','добрый','весёлый','добрый','серьёзный','весёлый'];
+function npcExpand(){const L=S.L;if(!L.npc)return;L.npc.forEach((n,i)=>{if(!n.ch)n.ch=NCH0[i%NCH0.length];if(n.rel==null)n.rel=0});
+ if(L.npc.length<36){const ref=Math.max(50,S.subs);NPCX.forEach((x,i)=>{if(L.npc.length>=36||L.npc.some(n=>n.n===x[0]))return;const s=Math.round(ref*Math.pow(10,rnd(-1.3,1.2)));L.npc.push({n:x[0],av:x[1],g:x[2],ch:x[3],bio:x[4],s:s,gr:rnd(.025,.06),pop:rint(15,70),ach:Math.floor(Math.log2(s+1)*3.2),inc:Math.round(s*.05),rel:0})})}
+ L.npc.forEach((n,i)=>{if(!n.fr){n.fr=[];n.rv=[];for(let k=0;k<3;k++){const o=L.npc[rint(0,L.npc.length-1)];if(o!==n&&n.fr.indexOf(o.n)<0&&n.rv.indexOf(o.n)<0)(Math.random()<.65?n.fr:n.rv).push(o.n)}}if(!n.days)n.days=[0,1,2,3,4,5,6].filter(()=>Math.random()<.5)})}
+const npcBy=nm=>S.L.npc.find(n=>n.n===nm);
+function relAdd(nm,d){const n=npcBy(nm);if(!n)return;n.rel=clamp((n.rel||0)+d,-100,100)}
+const relLabel=r=>r>=60?['Лучший друг','#6be39a']:r>=30?['Друг','#7fd3a8']:r>=10?['Знакомый','#9fd3ff']:r>-10?['Нейтрально','#9fb4d8']:r>-40?['Соперник','#ffb066']:['Враг','#ff6b6b'];
+const liveNow=n=>(n.days||[]).indexOf(S.day%7)>=0;
+const REPLY={'добрый':['Привет! Рад тебя слышать 😊','Ты классный, давай дружить!'],'весёлый':['Хаха, привет! 😂','Йоу! Как стримы?'],'спокойный':['Привет. Всё хорошо, спасибо.','Рад знакомству.'],'серьёзный':['Здравствуй. Интересный контент.','Привет. Можем обсудить коллаб.'],'хитрый':['О, привет… чего хотел? 😏','Хм, а что мне за это будет?'],'дерзкий':['Ну привет, новичок 😎','Посмотрим, на что ты способен.'],'токсичный':['Чё надо?','Ты кто вообще? 🙄']};
+function npcAct(nm,a){const n=npcBy(nm),L=S.L;if(!n)return;n.lastA=n.lastA||{};const today=S.day;
+ if(a==='msg'){if(n.lastA.msg===today){toast('Сегодня уже писал '+n.n);return}n.lastA.msg=today;const d=Math.round(rint(3,8)*CHR[n.ch].w);relAdd(nm,d);L.cnt.npcMsg=(L.cnt.npcMsg||0)+1;modal('<div class="lev"><div class="li">'+n.av+'</div><h2>'+hx(n.n)+' <i class="npc">NPC</i></h2><p>«'+hx(pick(REPLY[n.ch]))+'»</p><p class="mut">Отношения +'+d+'</p><button class="btn gry" data-npc2="'+hx(n.n)+'">НАЗАД</button></div>')}
+ else if(a==='gift'){const c=Math.round((200+curL()*40)/10)*10;if(n.lastA.gift===today){toast('Подарок уже отправлен сегодня');return}if(!pay(c,'Подарок '+n.n))return;n.lastA.gift=today;relAdd(nm,12);L.cnt.gifts=(L.cnt.gifts||0)+1;toast('🎁 '+n.n+' в восторге! Отношения +12')}
+ else if(a==='guest'){if((n.rel||0)<20){toast('Сначала подружитесь (нужно 20+)');return}if(n.lastA.guest&&today-n.lastA.guest<3){toast('Гости были недавно — через пару дней');return}const c=Math.round((300+curL()*50)/10)*10;if(!pay(c,'Гости: '+n.n))return;n.lastA.guest=today;relAdd(nm,15);S.mood=clamp(S.mood+12,0,100);L.cnt.guests=(L.cnt.guests||0)+1;toast('🏠 '+n.n+' пришёл в гости! +12 настроения')}
+ else if(a==='coop'){if(L.coop){toast('Коллаб уже запланирован');return}const ch=clamp(.25+(n.rel||0)/100+(S.subs>=n.s*.5?.2:0),.05,.95);if(Math.random()<ch){L.coop={n:n.n};relAdd(nm,5);toast('🤜 '+n.n+' согласился! Следующий стрим — коллаб')}else{relAdd(nm,-2);toast('😕 '+n.n+' отказался. Подружитесь сильнее')}}
+ else if(a==='battle'){if(L.battle){toast('Баттл уже назначен');return}L.battle={n:n.n};relAdd(nm,-5);toast('⚔️ Баттл с '+n.n+': кто соберёт больше зрителей на следующем стриме')}
+ hud();save();if(tab==='Friends')paintL('Friends')}
+function npcModal(nm){const n=npcBy(nm);if(!n)return;const r=relLabel(n.rel||0);modal('<div class="lev"><div class="li">'+n.av+'</div><h2>'+hx(n.n)+' <i class="npc">NPC</i></h2><p>'+CHR[n.ch].i+' '+n.ch+' · '+hx(n.bio)+'</p><div class="relb"><span style="color:'+r[1]+'">'+r[0]+' ('+(n.rel||0)+')</span>'+bar((n.rel||0)+100,200,r[1])+'</div><div class="stgrid">'+[['⭐ Уровень',Math.min(MAXL,lvl(n.s))],['👥 Подписчики',big(n.s)],['💰 Доход/день',money(n.inc)],['🔥 Популярность',n.pop],['🎮 Игра',GAMES[n.g].i+' '+GAMES[n.g].n],['📅 Сейчас',liveNow(n)?'🔴 в эфире':'офлайн']].map(x=>'<div class="stc"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')+'</div>'+((n.fr&&n.fr.length)?'<p class="mut">Друзья: '+n.fr.map(hx).join(', ')+'</p>':'')+((n.rv&&n.rv.length)?'<p class="mut">Соперники: '+n.rv.map(hx).join(', ')+'</p>':'')
+ +'<div class="npcA"><button class="btn org" data-na="msg:'+hx(n.n)+'">💬 Написать</button><button class="btn org" data-na="gift:'+hx(n.n)+'">🎁 Подарок · '+money(Math.round((200+curL()*40)/10)*10)+'</button><button class="btn org" data-na="guest:'+hx(n.n)+'">🏠 Пригласить в гости</button><button class="btn grn" data-na="coop:'+hx(n.n)+'">🤜 Предложить коллаб</button><button class="btn red" data-na="battle:'+hx(n.n)+'">⚔️ Вызвать на баттл</button></div><p class="mut">Это игровой персонаж, а не реальный человек.</p><button class="btn gry" id="mOk">ЗАКРЫТЬ</button></div>')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-na],[data-npc2],[data-ft],[data-npc]');if(!b)return;const d=b.dataset;if(d.npc){e.stopImmediatePropagation();e.stopPropagation();return npcModal(d.npc)}if(d.na){const p=d.na.split(':');closeModal();return npcAct(p.slice(1).join(':'),p[0])}if(d.npc2)return npcModal(d.npc2);if(d.ft){PAINT.ft=d.ft;paintL('Friends')}},true);
+function newsAdd(t){const L=S.L;L.news=L.news||[];L.news.unshift({d:S.day,t:t});if(L.news.length>40)L.news.length=40}
+function npcSocial(){const L=S.L,ns=L.npc;for(let k=0;k<2;k++){const a=pick(ns),b=pick(ns);if(a===b)continue;const r=Math.random();
+  if(r<.4){newsAdd('🤜 '+a.n+' и '+b.n+' провели совместный стрим');a.s+=Math.round(b.s*.01);b.s+=Math.round(a.s*.01)}else if(r<.6){newsAdd('⚔️ Драма: '+a.n+' поссорился с '+b.n);if(a.rv.indexOf(b.n)<0)a.rv.push(b.n)}else if(r<.8){newsAdd('📈 '+a.n+' набрал '+big(a.s)+' подписчиков')}else newsAdd('🎬 Ролик '+a.n+' залетел в тренды')}
+ ns.forEach(n=>{if(n.rel>0)n.rel=Math.max(0,n.rel-.5);if(n.rel>=50&&Math.random()<.2&&!L.raidN){L.raidN=n.n;newsAdd('💌 '+n.n+' обещал зарейдить тебя на следующем стриме')}if(n.rel>=40&&Math.random()<.08){Ldrop(pick(Object.keys(GAMES)),null,true);newsAdd('🎁 '+n.n+' прислал тебе подарок');n.rel+=2}});
+ if(S.day%7===3)Lq('ev:meetup')}
+EVS.meetup={i:'🤝',t:'Встреча блогеров',d:()=>'В '+pick(CITY)+' проходит встреча блогеров. Там будут NPC-стримеры.',ch:[['🚶 Пойти (−15 энергии)',()=>{S.energy=Math.max(0,S.energy-15);S.mood=clamp(S.mood+10,0,100);const ms=shuf(S.L.npc).slice(0,5);ms.forEach(n=>relAdd(n.n,6));const g=gain(.02,3);S.subs+=g;S.L.cnt.meet=(S.L.cnt.meet||0)+1;return 'Познакомился: '+ms.map(n=>n.n).join(', ')+'. +'+fmt(g)+' подписчиков'}],['🏠 Остаться дома',()=>'Может, в следующий раз']]};
+
+/* ---------- хуки стрима ---------- */
+const _Lstart=Lstart;Lstart=function(){_Lstart();const L=S.L;st.L.vibe=clamp(40+(L.rep==null?50:L.rep)/5,0,100);st.L.moms=[];st.L.nextSit=rint(7,11);if(L.raidN){st.L.raidN=L.raidN;L.raidN=null}if(L.battle){st.L.battle=L.battle;L.battle=null;chat('','⚔️ Баттл с NPC '+st.L.battle.n+'! Собери больше зрителей','d')}};
+const _Ltick=Ltick;Ltick=function(){_Ltick();chatTick();const x=st&&st.L;if(x&&st.t===58&&x.vibe>75)moment('✨','Атмосферный эфир',5)};
+const _Lend=Lend;Lend=function(s,dm,ds,pk){const x=s.L||{},L=S.L;lastSits=x.sits||0;if(sitCur){const el=$('sitCard');if(el)el.hidden=true;clearTimeout(sitT);sitCur=null}if(x.battle){const n=npcBy(x.battle.n);const nv=n?Math.round(n.s*2*rnd(.6,1.3)):0;if(pk>nv){const g=gain(.03,3);S.subs+=g;L.cnt.battleW=(L.cnt.battleW||0)+1;Lq('msg:'+encodeURIComponent('⚔️ Баттл выигран!')+':'+encodeURIComponent('Ты: '+fmt(pk)+' зрителей, '+x.battle.n+': '+fmt(nv)+'. +'+fmt(g)+' подписчиков.'));newsAdd('⚔️ '+S.nick+' победил '+x.battle.n+' в баттле')}else{S.mood=clamp(S.mood-5,0,100);Lq('msg:'+encodeURIComponent('⚔️ Баттл проигран')+':'+encodeURIComponent('Ты: '+fmt(pk)+', '+x.battle.n+': '+fmt(nv)+'. Реванш в другой раз!'))}}
+ L.moms=(L.moms||[]).concat((x.moms||[]).filter(m=>m.h>=4)).slice(-15);if(x.moms&&x.moms.length)toast('🎬 Моментов для видео: '+L.moms.length+' → ☰ Видео');L.cnt.react=L.cnt.react||0;
+ L.vids.forEach(v=>{if(v.age<8)vGrow(v,.05)});_Lend(s,dm,ds,pk)};
+const _Lday=Lday;Lday=function(){vDay();npcSocial();_Lday()};
+const _Lmul=Lmul;Lmul=function(k){return _Lmul(k)*vibeMul(k)};
+const _Linit=Linit;Linit=function(){_Linit();const L=S.L;if(!L.vids)L.vids=[];if(!L.moms)L.moms=[];if(L.rep==null)L.rep=50;if(!L.look)L.look={hp:1};if(!L.news)L.news=[];npcExpand();if(!L.trend)L.trend={wk:wkOf(S.day),g:pick(Object.keys(GAMES))}};
+const _Lw=Lw;Lw=function(){const f=W&&!W._l;_Lw();if(f&&W.look)W.look(S.L.look)};
+
+/* ---------- страницы: Видео и Блогеры ---------- */
+LPAGES.Vid=1;LPAGES.Friends=1;LPAGES.Look=1;HUB.splice(4,0,['Vid','🎬'],['Friends','🤝'],['Look','👕']);HK.Vid='vid';HK.Friends='friends';HK.Look='look';
+Object.assign(TXT.ru,{vid:'Видео и Shorts',friends:'Блогеры',look:'Внешность'});Object.assign(TXT.en,{vid:'Videos',friends:'Creators',look:'Appearance'});Object.assign(TXT.kk,{vid:'Бейнелер',friends:'Блогерлер',look:'Сыртқы түр'});
+LTITLE.Vid='🎬 ВИДЕО';LTITLE.Friends='🤝 БЛОГЕРЫ';LTITLE.Look='👕 ВНЕШНОСТЬ';
+const VF={step:0};
+PAINT.Vid=function(){const L=S.L;const tv=L.vids.reduce((a,v)=>a+v.views,0);let h='<div class="stgrid"><div class="stc"><small>🎬 Видео</small><b>'+L.vids.length+'</b></div><div class="stc"><small>👁 Просмотров всего</small><b>'+big(tv)+'</b></div><div class="stc"><small>⭐ Репутация</small><b>'+Math.round(L.rep)+'/100</b></div><div class="stc"><small>📈 Тренд недели</small><b>'+GAMES[L.trend.g].i+' '+GAMES[L.trend.g].n+'</b></div></div><p class="mut">'+(S.subs>=1000?'Монетизация включена: видео приносят доход.':'Монетизация откроется с 1 000 подписчиков.')+' Моменты появляются на стримах: реагируй на события в чате.</p>';
+ h+='<div class="sec">МОМЕНТЫ СО СТРИМОВ · '+L.moms.length+'</div>'+(L.moms.length?L.moms.map((m,i)=>'<label class="card mom"><input type="checkbox" data-mom="'+i+'" '+((VF.sel||[]).indexOf(i)>=0?'checked':'')+'><div class="ico">'+m.i+'</div><div class="tx"><b>'+hx(m.d)+'</b><small>'+GAMES[m.g].i+' '+GAMES[m.g].n+' · день '+m.day+' · хайп '+m.h+'/10</small>'+bar(m.h,10,m.h>=8?'#ffc94d':null)+'</div></label>').join('')+'<button class="btn grn" id="vMake">🎬 СОЗДАТЬ ВИДЕО ИЗ ОТМЕЧЕННЫХ</button>':'<p class="mut">Пока нет. Проведи стрим и реагируй на события.</p>');
+ h+='<div class="sec">МОИ ВИДЕО</div>'+(L.vids.length?L.vids.map(v=>'<div class="card cr" data-vid="'+v.id+'"><div class="ico">'+PLAT[v.pl].i+'</div><div class="tx"><b>'+hx(v.title)+(v.vir?' 🔥':'')+'</b><small>'+(v.tp==='long'?'Видео':'Shorts')+' · '+PLAT[v.pl].n+' · 👁 '+big(v.views)+' · 👍 '+big(v.likes)+' · 👥 +'+fmt(v.subs)+(v.rev?' · 💰 '+money(v.rev):'')+'</small></div></div>').join(''):'<p class="mut">Ещё нет видео</p>');return h};
+function vForm(){const L=S.L,sel=VF.sel||[];if(!sel.length){toast('Отметь хотя бы один момент');return}const ms=sel.map(i=>L.moms[i]);const tp=sel.length>=2?'long':'short';const T=vTitles(ms);
+ VF.f={tp:tp,ti:0,cov:0,pl:tp==='long'?'vh':'ct',tm:2};const F=VF.f;
+ const row=(k,opts)=>'<div class="vopt">'+opts.map((o,i)=>'<button data-vf="'+k+':'+o[0]+'" class="'+(String(F[k])===String(o[0])?'on':'')+'">'+o[1]+'</button>').join('')+'</div>';
+ const draw=()=>{modal('<div class="lev"><div class="li">🎬</div><h2>'+(F.tp==='long'?'Новое видео':'Новый Shorts')+'</h2><p class="mut">'+ms.map(m=>m.i+' '+hx(m.d)).join(' · ')+'</p><div class="sec">ЗАГОЛОВОК</div>'+row('ti',T.map((t,i)=>[i,hx(t[1])+' <small>('+t[0]+')</small>']))+'<div class="sec">ОБЛОЖКА</div>'+row('cov',COVERS.map((c,i)=>[i,c[0]]))+'<div class="sec">ПЛОЩАДКА</div>'+row('pl',Object.keys(PLAT).filter(k=>F.tp==='long'?PLAT[k].long:PLAT[k].short).map(k=>[k,PLAT[k].i+' '+PLAT[k].n]))+'<div class="sec">ВРЕМЯ ПУБЛИКАЦИИ</div>'+row('tm',VTIME.map((t,i)=>[i,t[0]]))+'<p class="mut">'+(L.team.ed?'Монтажёр смонтирует бесплатно.':'Монтаж займёт 8 энергии.')+' Кликбейт даёт больше просмотров, но портит репутацию, если момент слабый.</p><button class="btn grn" id="vPub">📤 ОПУБЛИКОВАТЬ</button><button class="btn gry" id="mOk">ОТМЕНА</button></div>');
+  QA('[data-vf]').forEach(b=>b.onclick=()=>{const p=b.dataset.vf.split(':');F[p[0]]=isNaN(+p[1])?p[1]:+p[1];draw()});
+  $('vPub').onclick=()=>{if(!L.team.ed){if(S.energy<8){toast('Мало энергии для монтажа');return}S.energy-=8}const v=vNew(sel,F.tp,F.ti,F.cov,F.pl,F.tm);VF.sel=[];closeModal();SFX.coin();toast('📤 Опубликовано: «'+v.title.slice(0,40)+'»');Lemit('video',{});LachCheck();hud();save();paintL('Vid')}};draw()}
+function vModal(id){const v=S.L.vids.find(x=>x.id===id);if(!v)return;modal('<div class="lev"><div class="li">'+PLAT[v.pl].i+'</div><h2>'+hx(v.title)+'</h2><p class="mut">'+(v.tp==='long'?'Видео':'Shorts')+' · '+PLAT[v.pl].n+' · день '+v.day+' · '+COVERS[v.cov][0]+' · '+VTIME[v.tm][0]+(v.vir?' · 🔥 вирусное':'')+'</p><div class="stgrid">'+[['👁 Просмотры',big(v.views)],['👍 Лайки',big(v.likes)],['💬 Комментарии',big(v.com)],['👥 Подписки',fmt(v.subs)],['💰 Доход',money(v.rev)],['🎯 Хайп',v.hype+'/10']].map(x=>'<div class="stc"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')+'</div><div class="sec">МОМЕНТЫ</div><p class="mut">'+v.moms.map(hx).join(' · ')+'</p><div class="sec">КОММЕНТАРИИ</div>'+v.cm.map(c=>'<div class="lled"><span><b>'+hx(c[0])+'</b>: '+hx(c[1])+'</span></div>').join('')+'<button class="btn gry" id="mOk">ЗАКРЫТЬ</button></div>')}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.mom!=null){VF.sel=VF.sel||[];const i=+t.dataset.mom;if(t.checked){if(VF.sel.length>=4){t.checked=false;toast('Максимум 4 момента');return}VF.sel.push(i)}else VF.sel=VF.sel.filter(x=>x!==i)}});
+document.addEventListener('click',e=>{const t=e.target;if(t.id==='vMake')return vForm();const c=t.closest('[data-vid]');if(c)vModal(+c.dataset.vid)});
+PAINT.Friends=function(){const L=S.L,f=PAINT.ft||'all';let a=L.npc.slice();if(f==='fr')a=a.filter(n=>(n.rel||0)>=30);else if(f==='rv')a=a.filter(n=>(n.rel||0)<=-10||(n.rv||[]).indexOf(S.nick)>=0);else if(f==='live')a=a.filter(liveNow);a.sort((x,y)=>(y.rel||0)-(x.rel||0)||y.s-x.s);
+ let h='<p class="mut">'+L.npc.length+' NPC-блогеров живут своей жизнью: растут, дружат, ссорятся и проводят коллабы. Это игровые персонажи.</p><div class="chipsR">'+[['all','Все'],['fr','Друзья'],['rv','Соперники'],['live','🔴 В эфире']].map(x=>'<button data-ft="'+x[0]+'" class="'+(f===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>';
+ h+=a.map(n=>{const r=relLabel(n.rel||0);return '<div class="card cr" data-npc2="'+hx(n.n)+'"><div class="ico">'+n.av+'</div><div class="tx"><b>'+hx(n.n)+' <i class="npc">NPC</i>'+(liveNow(n)?' <span class="lv">LIVE</span>':'')+'</b><small>'+CHR[n.ch].i+' '+n.ch+' · '+GAMES[n.g].i+' · 👥 '+big(n.s)+' · <span style="color:'+r[1]+'">'+r[0]+'</span></small></div></div>'}).join('')||'<p class="mut">Пока никого</p>';
+ h+='<div class="sec">НОВОСТИ БЛОГЕРОВ</div>'+((L.news||[]).slice(0,12).map(n=>'<div class="lled"><span>День '+n.d+' · '+hx(n.t)+'</span></div>').join('')||'<p class="mut">Новости появляются каждый игровой день</p>');return h};
+const LOOKC={shirt:[['Как есть',null],['Чёрный',0x1a1c22],['Белый',0xe8e8ea],['Красный',0xb0222a],['Синий',0x1f4fae],['Голубой',0x2bb8e8],['Зелёный',0x2f8a3e],['Фиолетовый',0x6a3fb5],['Жёлтый',0xd8b21e]],pants:[['Как есть',null],['Чёрные',0x18191c],['Синие',0x223a6e],['Серые',0x6a6d74],['Бежевые',0xb59c74],['Хаки',0x5a6238]],hair:[['Как есть',null],['Чёрные',0x141010],['Тёмно-русые',0x4a3524],['Блонд',0xd6b46a],['Рыжие',0xb5521e],['Седые',0xc9c9c9],['Голубые',0x3aa8ff],['Розовые',0xff5ab0]]};
+const LOOKA=[['hp','🎧 Наушники'],['gl','🕶️ Очки'],['cap','🧢 Кепка'],['ch','📿 Цепь']];
+PAINT.Look=function(){const L=S.L,lk=L.look;const row=(k,arr)=>'<div class="dcs">'+arr.map((o,i)=>'<button data-lk="'+k+':'+i+'" class="'+((lk[k]==null&&o[1]==null)||lk[k]===o[1]?'on':'')+'"><i style="background:'+(o[1]==null?'linear-gradient(135deg,#555,#999)':hexS(o[1]))+'"></i><span>'+o[0]+'</span></button>').join('')+'</div>';
+ return '<p class="mut">Работает для реалистичного стримера (⚙️ → СТРИМЕР → РЕАЛИСТИЧНЫЙ). Лицо у этой модели нарисовано на текстуре, поэтому его форму поменять нельзя.</p><div class="sec">ОДЕЖДА (ВЕРХ)</div>'+row('shirt',LOOKC.shirt)+'<div class="sec">ДЖИНСЫ</div>'+row('pants',LOOKC.pants)+'<div class="sec">ВОЛОСЫ</div>'+row('hair',LOOKC.hair)+'<div class="sec">АКСЕССУАРЫ</div><div class="dcs">'+LOOKA.map(a=>'<button data-la="'+a[0]+'" class="'+((a[0]==='hp'?lk.hp!==0:lk[a[0]])?'on':'')+'"><span>'+a[1]+'</span></button>').join('')+'</div>'+(lk.cap?'<div class="sec">ЦВЕТ КЕПКИ</div><div class="dcs">'+[0x1b2a4a,0x111111,0xb0222a,0xe8e8ea,0x2f8a3e].map(c=>'<button data-lcc="'+c+'" class="'+(lk.capc===c?'on':'')+'"><i style="background:'+hexS(c)+'"></i></button>').join('')+'</div>':'')+'<p class="mut">Меняется бесплатно, сразу видно в комнате.</p>'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lk],[data-la],[data-lcc]');if(!b)return;const lk=S.L.look,d=b.dataset;if(d.lk){const p=d.lk.split(':');const v=LOOKC[p[0]][+p[1]][1];if(v==null)delete lk[p[0]];else lk[p[0]]=v}else if(d.la){const k=d.la;if(k==='hp')lk.hp=lk.hp===0?1:0;else lk[k]=lk[k]?0:1}else lk.capc=+d.lcc;S.L.cnt.look=(S.L.cnt.look||0)+1;if(W&&W.look)W.look(lk);save();paintL('Look');LachCheck()});
+
+/* ---------- новые задания и достижения ---------- */
+TT.vd={e:'video',d:p=>'Опубликуй '+p.n+' видео или Shorts',f:()=>1,mk:m=>({n:m>1?3:1})};
+TT.rc={e:'stream',d:p=>'Отреагируй на '+p.n+' событи'+(p.n>1?'я':'е')+' за стрим',f:(p,e)=>e.sits>=p.n,bin:1,mk:m=>({n:m>1?4:2})};
+let lastSits=0;const _emit=Lemit;Lemit=function(e,d){if(e==='stream'&&d)d.sits=lastSits;return _emit(e,d)};
+(function(){const C=ACAT;const L=()=>S.L;const V=()=>L().vids||[];const TV=()=>V().reduce((a,v)=>a+v.views,0);
+ [[1,'Первое видео',0],[10,'Видеоблогер',1],[50,'Контент-завод',2],[200,'Медиамашина',3]].forEach((x,k)=>A('vid'+x[0],C[3],'🎬',x[1],'Опубликовать '+x[0]+' видео/Shorts',()=>L().cnt.vids||0,x[0],x[2]));
+ [[1000,'Тысяча просмотров',0],[100000,'Сто тысяч просмотров',1],[1000000,'Первый миллион просмотров',2],[100000000,'Сто миллионов',3]].forEach(x=>A('vv'+x[0],C[3],'👁',x[1],'Набрать '+fmt(x[0])+' просмотров на видео',TV,x[0],x[2]));
+ A('viral1',C[3],'🔥','Залетело!','Сделать вирусное видео',()=>L().cnt.viral||0,1,1);A('viral5',C[3],'🌋','Король трендов','5 вирусных видео',()=>L().cnt.viral||0,5,3);
+ A('rep90',C[3],'😇','Любимец публики','Репутация 90+',()=>L().rep||0,90,2);A('react25',C[5],'🎭','Живой эфир','Отреагировать на 25 событий в стримах',()=>L().cnt.react||0,25,1);A('react200',C[5],'🎪','Мастер импровизации','200 реакций на стримах',()=>L().cnt.react||0,200,2);
+ A('mods3',C[5],'🛡️','Своя гвардия','Назначить 3 модераторов',()=>L().mods||0,3,1);A('frd1',C[8],'🤝','Первый друг','Подружиться с NPC (отношения 30+)',()=>(L().npc||[]).filter(n=>(n.rel||0)>=30).length,1,0);A('frd10',C[8],'👥','Душа компании','10 друзей среди NPC',()=>(L().npc||[]).filter(n=>(n.rel||0)>=30).length,10,2);
+ A('best1',C[8],'💞','Лучший друг','Отношения 60+ с одним NPC',()=>Math.max(0,...(L().npc||[]).map(n=>n.rel||0)),60,1);A('battle1',C[4],'⚔️','Победа в баттле','Выиграть баттл у NPC',()=>L().cnt.battleW||0,1,1);A('battle10',C[4],'🗡️','Гроза блогеров','10 побед в баттлах',()=>L().cnt.battleW||0,10,3);
+ A('meet3',C[7],'🍻','Тусовщик','Сходить на 3 встречи блогеров',()=>L().cnt.meet||0,3,1);A('guest5',C[8],'🏠','Гостеприимный','Принять 5 гостей',()=>L().cnt.guests||0,5,1);A('look1',C[0],'👕','Новый образ','Изменить внешность',()=>L().cnt.look||0,1,0);
+ ACHL.forEach(a=>ACHM[a.id]=a)})();
 
 appEl.remove();
 load();lastLvl=lvl(S.subs);paintGames();hud();$('inNick').value=hasSave?S.nick:'';$('bCont').disabled=!hasSave;
@@ -937,7 +1106,9 @@ const T=THREE,view=$('view'),canvas=$('c');
 const REV=parseInt(T.REVISION,10)||152;
 const isMob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 const DPR=window.devicePixelRatio||1;
-const PERF=GFX.q==='low'||(GFX.q==='auto'&&isMob)||(GFX.q==='mid'&&isMob);const HQ=['high','ultra','cine'].includes(GFX.q)||(GFX.q==='auto'&&!isMob);
+if(isMob&&(GFX.q==='ultra'||GFX.q==='cine')){GFX.q='auto';try{gfxSave()}catch(e){}}
+const PERF=isMob||GFX.q==='low';const HQ=!isMob&&GFX.q!=='low'&&GFX.q!=='mid';
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault()},false);
 const renderer=new T.WebGLRenderer({canvas:canvas,antialias:HQ||(!isMob&&GFX.q!=='low'),powerPreference:'high-performance',stencil:false});
 if('outputColorSpace' in renderer)renderer.outputColorSpace=T.SRGBColorSpace;else if(T.sRGBEncoding!==undefined)renderer.outputEncoding=T.sRGBEncoding;
 if(T.ACESFilmicToneMapping!==undefined){renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12}
@@ -1624,7 +1795,7 @@ function heroSetup(r){const rig=r.json.extras.rig;HERO.r=r;HERO.names=rig.names;
  const hb=HERO.b.head,hj=J('head');HERO.lids=[];if(!hb)return;
  {const hp=new T.Group();hp.position.set(0,1.685,.008).sub(hj);hb.add(hp);const hm=M(0x15171d,{metalness:.55,roughness:.35});
   const band=new T.Mesh(new T.TorusGeometry(.094,.011,8,32,Math.PI),hm);band.scale.y=1.32;hp.add(band);
-  const pad=new T.Mesh(new T.TorusGeometry(.094,.006,6,24,Math.PI*.55),M(0x0c0d10,{roughness:.9}));pad.rotation.z=Math.PI*.225;pad.scale.y=1.28;pad.position.y=-.004;hp.add(pad);
+  const pad=new T.Mesh(new T.TorusGeometry(.094,.006,6,24,Math.PI*.55),M(0x0c0d10,{roughness:.9}));pad.rotation.z=Math.PI*.225;pad.scale.y=1.28;pad.position.y=-.004;hp.add(pad);HERO.hpG=hp;HERO.hpTop=[band,pad];
   HERO.cupR=[];[-1,1].forEach(sd=>{const cup=new T.Mesh(new T.CylinderGeometry(.044,.044,.036,24),hm);cup.rotation.z=Math.PI/2;cup.position.set(sd*.1,-.004,0);hp.add(cup);
    const cu=new T.Mesh(new T.TorusGeometry(.036,.01,8,22),M(0x0c0d10,{roughness:.9}));cu.rotation.y=Math.PI/2;cu.position.set(sd*.083,-.004,0);hp.add(cu);
    const rm=BM(0x27d3ff,{toneMapped:false});const ring=new T.Mesh(new T.TorusGeometry(.032,.004,6,22),rm);ring.rotation.y=Math.PI/2;ring.position.set(sd*.119,-.004,0);hp.add(ring);cupR.push(rm);
@@ -1633,7 +1804,7 @@ function heroSetup(r){const rig=r.json.extras.rig;HERO.r=r;HERO.names=rig.names;
  const lm=new T.MeshStandardMaterial({map:mkTex(lc),transparent:true,alphaTest:.35,roughness:.65,side:T.DoubleSide});
  [-1,1].forEach(sd=>{const g=new T.PlaneGeometry(.029,.0135);g.translate(0,-.00675,0);const m=new T.Mesh(g,lm);m.position.set(sd*.03,1.6814+.0068,-.0838).sub(hj);m.rotation.y=Math.PI;m.visible=false;hb.add(m);HERO.lids.push(m)});
  const mc=cvs(64,32),mg=mc.getContext('2d'),gr=mg.createRadialGradient(32,10,2,32,12,30);gr.addColorStop(0,'rgba(20,4,6,1)');gr.addColorStop(.6,'rgba(60,12,14,.95)');gr.addColorStop(1,'rgba(90,30,30,0)');mg.fillStyle=gr;mg.beginPath();mg.ellipse(32,4,30,28,0,0,Math.PI);mg.fill();
- const mg2=new T.PlaneGeometry(.021,.009);mg2.translate(0,-.0045,0);HERO.mouth=new T.Mesh(mg2,new T.MeshBasicMaterial({map:mkTex(mc),transparent:true,depthWrite:false,side:T.DoubleSide}));HERO.mouth.position.set(0,1.6319,-.1094).sub(hj);HERO.mouth.rotation.y=Math.PI;HERO.mouth.visible=false;hb.add(HERO.mouth)}
+ const mg2=new T.PlaneGeometry(.021,.009);mg2.translate(0,-.0045,0);HERO.mouth=new T.Mesh(mg2,new T.MeshBasicMaterial({map:mkTex(mc),transparent:true,depthWrite:false,side:T.DoubleSide}));HERO.mouth.position.set(0,1.6319,-.1094).sub(hj);HERO.mouth.rotation.y=Math.PI;HERO.mouth.visible=false;hb.add(HERO.mouth);lookInit()}
 const QW={};['hips','upperArm','foreArm','hand','thigh','shin'].forEach(k=>{QW[k]=new T.Quaternion()});
 const qU=new T.Quaternion(),qF=new T.Quaternion(),qH=new T.Quaternion(),qTh=new T.Quaternion(),qS=new T.Quaternion(),tq=new T.Quaternion(),tqi=new T.Quaternion();
 const hp=new T.Vector3(),shp=new T.Vector3(),hjp=new T.Vector3(),el2=new T.Vector3(),wr2=new T.Vector3(),Yv=new T.Vector3(),Zv=new T.Vector3(),Xv=new T.Vector3(),Fv=new T.Vector3();
@@ -1672,7 +1843,7 @@ function setHero(kind){HERO.want=kind==='model';if(!HERO.want){heroShow(false);r
 const QP={low:{pr:1,sh:0,dust:70,wx:120},mid:{pr:1.4,sh:1024,dust:160,wx:360},high:{pr:2,sh:2048,dust:240,wx:700},ultra:{pr:3,sh:4096,dust:240,wx:1100},cine:{pr:4,sh:4096,dust:240,wx:1500,ss:1.5}};
 let qAuto=isMob?((navigator.hardwareConcurrency||4)<=4?'low':'mid'):((navigator.hardwareConcurrency||4)>=8?'high':'mid'),prS=1,upTried=false;
 const qCur=()=>GFX.q==='auto'?qAuto:GFX.q;
-function applyQ(){const p=QP[qCur()]||QP.mid;const qq=qCur(),keepL=qq==='low'?['mon','desk']:qq==='mid'?['mon','desk','cyan','neon']:null;for(const k in lightList)lightList[k].visible=!keepL||keepL.includes(k);SCRDT=qq==='low'?.16:qq==='mid'?.1:.066;SHEVERY=qq==='low'||qq==='mid'?2:1;let pr=Math.max(.6,Math.min(DPR,p.pr)*(GFX.q==='auto'?prS:1));if(p.ss)pr=Math.min(4,Math.max(pr,DPR*p.ss));if(GFX.res>0)pr=clamp(GFX.res/Math.max(240,view.clientHeight),.5,4);renderer.setPixelRatio(pr);WX.n=p.wx||300;if(qCur()==='cine'){key.shadow.radius=3}
+function applyQ(){let p=QP[qCur()]||QP.mid;if(isMob)p=Object.assign({},p,{pr:Math.min(p.pr,1.6),sh:Math.min(p.sh,1024),dust:Math.min(p.dust,140),wx:Math.min(p.wx,400),ss:0});const qq=qCur(),keepL=qq==='low'?['mon','desk']:qq==='mid'?['mon','desk','cyan','neon']:null;for(const k in lightList)lightList[k].visible=!keepL||keepL.includes(k);SCRDT=qq==='low'?.16:qq==='mid'?.1:.066;SHEVERY=qq==='low'||qq==='mid'?2:1;let pr=Math.max(.6,Math.min(DPR,p.pr)*(GFX.q==='auto'?prS:1));if(p.ss)pr=Math.min(4,Math.max(pr,DPR*p.ss));if(GFX.res>0)pr=clamp(GFX.res/Math.max(240,view.clientHeight),.5,isMob?1.6:4);renderer.setPixelRatio(pr);WX.n=p.wx||300;if(qCur()==='cine'){key.shadow.radius=3}
  const shs=SET.sh==='off'?0:SET.sh==='low'?512:SET.sh==='high'?2048:p.sh;const sh=shs>0;const chg=renderer.shadowMap.enabled!==sh||(sh&&key.shadow.mapSize.x!==shs);
  renderer.shadowMap.enabled=sh;key.castShadow=sh;if(sh&&key.shadow.mapSize.x!==shs){key.shadow.mapSize.set(shs,shs);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null}}
  if(chg)scene.traverse(o=>{const m=o.material;if(m){(Array.isArray(m)?m:[m]).forEach(x=>x.needsUpdate=true)}});
@@ -1779,6 +1950,26 @@ function lifeFrame(dt,t){
  if(WALK.lie>.002){vPiv.copy(S0.position);vPiv.y=0;BODY.quaternion.copy(qI).slerp(qLie,WALK.lie);const rp=vPiv.clone().applyQuaternion(BODY.quaternion);BODY.position.copy(vPiv).lerp(vBed,WALK.lie).sub(rp)}
  else{BODY.position.set(0,0,0);BODY.quaternion.identity()}}
 
+
+/* ---- внешний вид героя: цвет одежды/волос по маске + аксессуары ---- */
+const LOOK={u:null,cur:null,acc:{}};
+function lookInit(){if(LOOK.u||!HERO.r)return;const im=new Image();const tx=new T.Texture(im);tx.flipY=false;im.onload=()=>{tx.needsUpdate=true};im.src='hero_mask.png';
+ const U={uMask:{value:tx},uC1:{value:new T.Color(1,1,1)},uC2:{value:new T.Color(1,1,1)},uC3:{value:new T.Color(1,1,1)},uE:{value:new T.Vector3(0,0,0)}};LOOK.u=U;
+ HERO.r.meshes.forEach(m=>{const mat=m.material;if(!mat||!mat.map)return;mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);const uv=sh.fragmentShader.indexOf('vMapUv')>=0?'vMapUv':'vUv';
+  sh.fragmentShader='uniform sampler2D uMask;uniform vec3 uC1;uniform vec3 uC2;uniform vec3 uC3;uniform vec3 uE;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 mk=texture2D(uMask,'+uv+').rgb*uE;float lu=dot(diffuseColor.rgb,vec3(.3,.59,.11));float k=clamp(lu/0.16,0.,2.4)*0.55;diffuseColor.rgb=mix(diffuseColor.rgb,uC1*k,mk.r);diffuseColor.rgb=mix(diffuseColor.rgb,uC2*k,mk.g);diffuseColor.rgb=mix(diffuseColor.rgb,uC3*k,mk.b);}')};mat.needsUpdate=true});
+ const hb=HERO.b.head,hj=HERO.Jn('head');if(!hb)return;
+ const gl=new T.Group();gl.position.set(0,1.684,-.109).sub(hj);hb.add(gl);const fr=M(0x101114,{metalness:.6,roughness:.3}),lens=new T.MeshStandardMaterial({color:0x07080c,roughness:.08,metalness:.4,transparent:true,opacity:.78});
+ [-1,1].forEach(sd=>{const f=new T.Mesh(new T.TorusGeometry(.019,.0026,6,22),fr);f.scale.set(1.28,1,1);f.position.x=sd*.032;gl.add(f);const l=new T.Mesh(new T.CircleGeometry(.0185,22),lens);l.scale.set(1.28,1,1);l.position.set(sd*.032,0,.001);l.rotation.y=Math.PI;gl.add(l);
+  const tm=box(.003,.004,.095,fr,sd*.086,.004,.048,gl);tm.rotation.y=sd*.12});box(.016,.003,.004,fr,0,.006,0,gl);gl.visible=false;LOOK.acc.gl=gl;
+ const cap=new T.Group();cap.position.set(0,1.714,.006).sub(hj);hb.add(cap);const cm=M(0x1b2a4a,{roughness:.85});LOOK.capM=cm;
+ const cr=new T.Mesh(new T.SphereGeometry(.1,22,12,0,Math.PI*2,0,Math.PI/2),cm);cr.scale.set(.93,.97,1.08);cap.add(cr);const br=new T.Mesh(new T.CylinderGeometry(.085,.085,.007,24,1,false,Math.PI*.5,Math.PI),cm);br.scale.set(1,1,1.25);br.position.set(0,.006,-.075);br.rotation.x=-.12;cap.add(br);
+ const lg=new T.Mesh(new T.CircleGeometry(.018,18),BM(0x27d3ff,{toneMapped:false}));lg.position.set(0,.05,-.098);lg.rotation.set(-.55,Math.PI,0);cap.add(lg);cap.visible=false;LOOK.acc.cap=cap;
+ const cb=HERO.b.chest;if(cb){const ch=new T.Mesh(new T.TorusGeometry(.098,.0045,6,32),M(0xd9b24a,{metalness:1,roughness:.22}));ch.position.set(0,1.452,.035).sub(HERO.Jn('chest'));ch.rotation.x=Math.PI/2+.32;cb.add(ch);ch.visible=false;LOOK.acc.ch=ch}
+ if(LOOK.cur)lookApply(LOOK.cur)}
+function lookApply(l){LOOK.cur=l;if(!LOOK.u)return;const U=LOOK.u;
+ U.uE.value.set(l.shirt!=null?1:0,l.pants!=null?1:0,l.hair!=null?1:0);if(l.shirt!=null)U.uC1.value.setHex(l.shirt);if(l.pants!=null)U.uC2.value.setHex(l.pants);if(l.hair!=null)U.uC3.value.setHex(l.hair);
+ const a=LOOK.acc;if(a.gl)a.gl.visible=!!l.gl;if(a.ch)a.ch.visible=!!l.ch;if(a.cap){a.cap.visible=!!l.cap;if(LOOK.capM&&l.capc!=null)LOOK.capM.color.setHex(l.capc)}
+ if(HERO.hpG){HERO.hpG.visible=l.hp!==0;if(HERO.hpTop)HERO.hpTop.forEach(m=>m.visible=!l.cap)}}
 /* ---- погода за окном (дождь / снег) ---- */
 const WX={kind:'clear',n:300,max:1500};
 (function(){const N=WX.max,pos=new Float32Array(N*6),g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));const m=new T.LineBasicMaterial({color:0xaad8ff,transparent:true,opacity:.55,fog:false,depthWrite:false});
@@ -1928,7 +2119,8 @@ function frame(now){requestAnimationFrame(frame);if(!view.isConnected)return;con
  animate(dt,t);updateFx(dt);applyCam(t);renderer.render(scene,camera);
  if(raw<1){fpsN++;fpsT+=raw}
  if(fpsT>=2){const fps=fpsN/fpsT;fpsN=0;fpsT=0;if(W&&W.onFps)W.onFps(fps);
-  if(GFX.q==='auto'){if(fps<(isMob?38:45)&&!(FCAP>0&&fps>FCAP*.85)){lowRuns++;hiRuns=0;if(prS>.7){prS=Math.max(.6,prS-.15);applyQ()}else if(qAuto==='high'){qAuto='mid';applyQ()}else if(qAuto==='mid'){qAuto='low';prS=1;applyQ()}}
+  if(GFX.q!=='auto'){if(fps<18){if(++lowRuns>=2){lowRuns=0;GFX.q='auto';qAuto=isMob?'low':'mid';prS=isMob?.8:1;try{gfxSave();paintQ()}catch(e){}applyQ();try{toast('⚙️ Устройство не тянет эту графику — включил «Авто»')}catch(e){}}}else lowRuns=0}
+  else if(GFX.q==='auto'){if(fps<(isMob?38:45)&&!(FCAP>0&&fps>FCAP*.85)){lowRuns++;hiRuns=0;if(prS>.7){prS=Math.max(.6,prS-.15);applyQ()}else if(qAuto==='high'){qAuto='mid';applyQ()}else if(qAuto==='mid'){qAuto='low';prS=1;applyQ()}}
    else if(fps>56){hiRuns++;lowRuns=0;if(prS<1){prS=Math.min(1,prS+.1);applyQ()}else if(hiRuns>=4&&qAuto==='low'&&!upTried){upTried=true;qAuto='mid';applyQ()}}else{hiRuns=0}}}}
 applyQ();setOwned();drawScreens(performance.now());requestAnimationFrame(frame);
 /* ---- API для логики игры ---- */
@@ -1953,6 +2145,7 @@ W={
  furn:function(f,d){applyFurn(f,d)},
  camMode:function(m){CAMF=m==='free';if(!CAMF){cam.th=clamp(cam.th,CAMLIM[0],CAMLIM[1]);cam.rT=Math.min(cam.rT,CAMLIM[2])}},
  weather:function(k){WX.kind=k||'clear'},
+ look:function(l){lookApply(l||{})},
  walkDir:function(x,z){if(!lifeOk()||V3.live||busy)return false;const L=Math.hypot(x,z);if(L<.05)return false;const c=Math.cos(cam.th),sn=Math.sin(cam.th);const wx_=-sn*z+c*x,wz_=-c*z-sn*x;const base=(WALK.mode===0||WALK.mode===5)?SEATF:WALK.pos;resetAct();
   if(WALK.mode===0||WALK.mode===5||WALK.mode===7)return goTo(base.x+wx_*.9,base.z+wz_*.9,null,'spot');const d=freeSpot(WALK.pos.x+wx_*.55/L,WALK.pos.z+wz_*.55/L);WALK.path=[d];WALK.i=0;WALK.mode=2;WALK.act='spot';WALK.face=null;WALK.speed=1.25;return true},
  camRot:function(dx,dy){cam.th+=dx;cam.ph+=dy},zoom:function(k){cam.rT=clamp(cam.rT*k,1.0,CAMF?4.6:CAMLIM[2])},
