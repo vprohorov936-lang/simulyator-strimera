@@ -242,6 +242,11 @@ i.npc{font-style:normal;font-size:9.5px;font-weight:900;color:#02121c;background
 
 #bFull svg{width:16px;height:16px;display:block;margin:auto}
 
+/* ===== 3.6: оптимизация для телефонов — без размытия под панелями (оно очень нагружает видеочип) ===== */
+html.perf *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.perf{--glass:rgba(6,12,26,.88)}
+html.perf #lifeBar button{background:rgba(6,14,30,.86)}
+
 </style></head><body>
 <div id="splash"><div class="sp"><img src="icon-192.png" alt=""><div class="t">СИМУЛЯТОР<small>СТРИМЕРА</small></div><div class="b"><i></i></div></div></div>
 <div id="rot">📱 Поверни телефон вертикально</div>
@@ -576,7 +581,7 @@ const ACAT=['Начало карьеры','Подписчики','Деньги',
  const SC=C[9];A('x_zero',SC,'🪫','До последней капли','Закончить стрим с нулевой энергией',()=>L().cnt.lowE,1,1,1);A('x_mood',SC,'😁','На седьмом небе','Настроение 100%',()=>S.mood>=100?1:0,1,1,1);A('x_eat50',SC,'🍕','Гурман','Поесть 50 раз',()=>L().cnt.eat,50,2,1);A('x_aq',SC,'🐧','Интернет во льдах','Провести стрим в Антарктиде',()=>L().sm.aq?1:0,1,3,1);A('x_poor',SC,'🪙','Последняя монета','Остаться с балансом меньше 5',()=>L().sm.poor?1:0,1,0,1);A('x_npc',SC,'🏁','Обгон','Обогнать NPC-конкурента',()=>L().sm.pass?1:0,1,1,1);A('x_pres',SC,'🌟','Перерождение','Получить престиж',()=>L().pres,1,3,1);A('x_no',SC,'🙅','Принципиальный','Отказаться от 5 предложений брендов',()=>L().cnt.offerNo,5,1,1);A('x_hater',SC,'🛡️','Броня','Победить хейтера юмором',()=>L().sm.hater?1:0,1,1,1);A('x_char',SC,'💙','Доброе сердце','Провести благотворительный стрим',()=>L().sm.charity?1:0,1,2,1);A('x_night',SC,'🌙','Совиный режим','Провести 3 стрима подряд без сна',()=>L().sm.owl?1:0,1,1,1);A('x_home',SC,'🏠','Домосед','Не путешествовать 30 дней (при доступных поездках)',()=>L().sm.home?1:0,1,1,1);A('x_all',SC,'🌈','Коллекционер всего','Собрать все наборы',()=>Object.keys(L().sets).length,Object.keys(COLL).length,3,1)})();
 const ACHM={};ACHL.forEach(a=>ACHM[a.id]=a);
 const achCount=()=>ACHL.filter(a=>S.ach[a.id]).length;
-function LachCheck(){if(!S.L)return;let nw=null,cnt=0;ACHL.forEach(a=>{if(S.ach[a.id])return;let v=0;try{v=a.v()}catch(e){}if(v>=a.t){S.ach[a.id]=1;S.L.achD[a.id]=S.day;if(achReady){const rw=TIERS[a.r][3];S.money+=rw;ledger('Достижение: '+a.n,rw)}nw=a;cnt++}});
+let achT=0;function LachCheck(){if(!S.L)return;const an=performance.now();if(achReady&&an-achT<1500)return;achT=an;let nw=null,cnt=0;ACHL.forEach(a=>{if(S.ach[a.id])return;let v=0;try{v=a.v()}catch(e){}if(v>=a.t){S.ach[a.id]=1;S.L.achD[a.id]=S.day;if(achReady){const rw=TIERS[a.r][3];S.money+=rw;ledger('Достижение: '+a.n,rw)}nw=a;cnt++}});
  if(nw&&achReady){toast('🏆 '+(cnt>1?cnt+' достижения: ':'')+nw.n+' · '+TIERS[nw.r][0]);SFX.lvl();save();if(tab==='Ach')paintAch()}achReady=true}
 
 /* ---------- задания: день / неделя / сезон ---------- */
@@ -748,7 +753,7 @@ const PAINT={
  Ctry(){const L=S.L,q=(PAINT.cq||'').toLowerCase(),rf=PAINT.cr==null?-1:PAINT.cr;const list=CTRY.filter(c=>(rf<0||c[3]===REGS[rf][0])&&(!q||cName(c[0]).toLowerCase().indexOf(q)>=0||c[1].toLowerCase().indexOf(q)>=0||c[0].toLowerCase()===q||c[4].some(x=>x.toLowerCase()===q))).sort((a,b)=>cName(a[0]).localeCompare(cName(b[0]),SET.lang));
   return '<div class="card"><div class="ico">'+flag(L.cc)+'</div><div class="tx"><b>Страна канала: '+hx(cName(L.cc))+'</b><small>Валюта в игре: '+L.cur+' · '+hx(curSym(L.cur))+' · пример: '+hx(priceFmt(L.cc,L.cur,1234567.89))+'</small></div></div><input id="cQ" class="lin" placeholder="🔎 Поиск: страна или код валюты" value="'+hx(PAINT.cq||'')+'"><div class="chipsR"><button data-cr="-1" class="'+(rf<0?'on':'')+'">Все '+CTRY.length+'</button>'+REGS.map((r,i)=>'<button data-cr="'+i+'" class="'+(rf===i?'on':'')+'">'+r[1]+' '+r[0]+'</button>').join('')+'</div><div id="cList">'+list.map(c=>'<div class="card cr" data-cc="'+c[0]+'"><div class="ico">'+flag(c[0])+'</div><div class="tx"><b>'+hx(cName(c[0]))+(c[0]===L.cc?' ⭐':'')+'</b><small>🏛 '+hx(c[2])+' · '+c[3]+' · '+c[4].map(x=>{const y=curSym(x);return x+(y!==x?' '+hx(y):'')}).join(', ')+'</small></div></div>').join('')+'</div>'+(list.length?'':'<p class="mut">Ничего не найдено</p>')},
  Set(){const sg=(id,opts,cur)=>'<div class="seg s'+opts.length+' lseg">'+opts.map(o=>'<button data-sv="'+id+':'+o[0]+'" class="'+(String(cur)===String(o[0])?'on':'')+'">'+o[1]+'</button>').join('')+'</div>';
-  const RES=[[0,'АВТО'],[720,'720p'],[1080,'1080p'],[1440,'1440p'],[2160,'4K']];return '<div class="sec">ГРАФИКА</div>'+sg('q',[['auto','АВТО'],['low','НИЗК.'],['mid','СРЕД.'],['high','ВЫС.'],['ultra','УЛЬТРА'],['cine','КИНО']],GFX.q)+'<p class="mut">«Авто» сам подбирает качество под телефон или компьютер. «Ультра» и «Кино» — для мощных ПК: выше чёткость, тени 4K, больше частиц.</p><div class="sec">ЭКРАН</div>'+sg('scr',[['full','ПОЛНЫЙ ЭКРАН'],['win','ОКНО']],isFull()?'full':'win')+'<div class="sec">РАЗРЕШЕНИЕ ОТРИСОВКИ</div>'+sg('res',RES,GFX.res||0)+'<p class="mut">Разрешение 3D-картинки (на 4K-мониторе выбери 4K). На слабом устройстве — «Авто».</p>'+'<div class="sec">ТЕНИ</div>'+sg('sh',[['auto','ПО КАЧ.'],['off','ВЫКЛ'],['low','НИЗК.'],['high','ВЫС.']],SET.sh)+'<label class="lchk"><input type="checkbox" id="sFps" '+(GFX.fps?'checked':'')+'> Показывать FPS</label>'
+  const RES=[[0,'АВТО'],[720,'720p'],[1080,'1080p'],[1440,'1440p'],[2160,'4K']];return '<div class="sec">ГРАФИКА</div>'+sg('q',[['auto','АВТО'],['low','НИЗК.'],['mid','СРЕД.'],['high','ВЫС.'],['ultra','УЛЬТРА'],['cine','КИНО']],GFX.q)+'<p class="mut">«Авто» сам подбирает качество под телефон или компьютер. «Ультра» и «Кино» — для мощных ПК: выше чёткость, тени 4K, больше частиц.</p><div class="sec">ЭКРАН</div>'+sg('scr',[['full','ПОЛНЫЙ ЭКРАН'],['win','ОКНО']],isFull()?'full':'win')+'<div class="sec">РАЗРЕШЕНИЕ ОТРИСОВКИ</div>'+sg('res',RES,GFX.res||0)+'<p class="mut">Разрешение 3D-картинки (на 4K-мониторе выбери 4K). На слабом устройстве — «Авто».</p>'+'<div class="sec">ТЕНИ</div>'+sg('sh',[['auto','ПО КАЧ.'],['off','ВЫКЛ'],['low','НИЗК.'],['high','ВЫС.']],SET.sh)+'<label class="lchk"><input type="checkbox" id="sFps" '+(GFX.fps?'checked':'')+'> Показывать FPS</label><div class="sec">ЛИМИТ FPS</div>'+sg('cap',[[0,'БЕЗ ЛИМИТА'],[60,'60'],[30,'30 — ПЛАВНО']],SET.cap||0)+'<p class="mut">Если игра дёргается, поставь «30 — ПЛАВНО»: картинка станет ровной, телефон меньше греется и дольше держит заряд.</p>'
   +'<div class="sec">КАМЕРА</div>'+sg('cam',[['norm','ОБЫЧНАЯ'],['free','СВОБОДНАЯ 360°']],GFX.cam||'norm')+'<p class="mut">Свободная камера крутится вокруг персонажа на 360° и следует за ним по комнате.</p><div class="sec">ЗВУК</div><label class="lsl">🔊 Общая громкость<input type="range" id="sMaster" min="0" max="3" step="1" value="'+(SND.on?SND.lvl:0)+'"></label><label class="lsl">🎵 Музыка <b id="sMvT">'+SET.mv+'%</b><input type="range" id="sMv" min="0" max="100" step="5" value="'+SET.mv+'"></label><label class="lsl">🔔 Эффекты <b id="sFvT">'+SET.fv+'%</b><input type="range" id="sFv" min="0" max="100" step="5" value="'+SET.fv+'"></label><label class="lsl">🗣️ Голоса <b id="sVvT">'+SET.vv+'%</b><input type="range" id="sVv" min="0" max="100" step="5" value="'+SET.vv+'"></label><button class="btn gry" id="sVtest">🗣️ ПРОВЕРИТЬ ГОЛОС</button>'
   +'<div class="sec">ЯЗЫК</div>'+sg('lang',[['ru','Русский'],['en','English'],['kk','Қазақша']],SET.lang)+'<p class="mut">Язык меняет меню и названия стран. Основной текст игры — на русском.</p>'
   +'<div class="sec">СТРАНА И ВАЛЮТА</div><div class="card" data-lgo="Ctry"><div class="ico">'+flag(S.L.cc)+'</div><div class="tx"><b>'+hx(cName(S.L.cc))+'</b><small>'+S.L.cur+' '+hx(curSym(S.L.cur))+' · нажми, чтобы изменить</small></div></div>'
@@ -792,7 +797,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-lgo],[dat
  if(d.pick){const p=d.pick.split(':');if(L.cc===p[0]&&L.cur===p[1])return;return pickCur(p[0],p[1])}
  if(d.av){L.avatar=d.av;save();return paintL('Prof')}
  if(d.bo){const b=BOOST.find(x=>x.k===d.bo);if(pay(boostP(b),b.n)){b.f();SFX.buy();toast(b.i+' '+b.n);L.cnt.boost=(L.cnt.boost||0)+1;Lemit('buy',{});hud();save();paintShop()}return}
- if(d.sv){const p=d.sv.split(':'),k=p[0],v=p[1];if(k==='q'){setQ(v)}else if(k==='sh'){SET.sh=v;setSave();if(W&&W.quality)W.quality()}else if(k==='lang'){SET.lang=v;setSave();if(tab==='Set')paintL('Set')}else if(k==='auto'){SET.auto=+v;setSave();Lauto()}else if(k==='res'){GFX.res=+v;gfxSave();if(W&&W.quality)W.quality()}else if(k==='scr'){goFull(v==='full')}else if(k==='cam'){GFX.cam=v;gfxSave();if(W&&W.camMode)W.camMode(v);lifeVis()}paintL('Set');return}});
+ if(d.sv){const p=d.sv.split(':'),k=p[0],v=p[1];if(k==='q'){setQ(v)}else if(k==='sh'){SET.sh=v;setSave();if(W&&W.quality)W.quality()}else if(k==='lang'){SET.lang=v;setSave();if(tab==='Set')paintL('Set')}else if(k==='auto'){SET.auto=+v;setSave();Lauto()}else if(k==='cap'){SET.cap=+v;setSave();if(W&&W.fpsCap)W.fpsCap(SET.cap)}else if(k==='res'){GFX.res=+v;gfxSave();if(W&&W.quality)W.quality()}else if(k==='scr'){goFull(v==='full')}else if(k==='cam'){GFX.cam=v;gfxSave();if(W&&W.camMode)W.camMode(v);lifeVis()}paintL('Set');return}});
 document.addEventListener('click',e=>{const t=e.target;if(!t.id&&!(t.dataset&&(t.dataset.kb||t.dataset.bak!=null)))return;const L=S.L;
  if(t.id==='lExit'){menu();return}
  if(t.id==='lNickOk'){S.nick=cleanNick($('lNick').value);hud();save();toast('Ник сохранён');paintL('Prof');return}
@@ -808,7 +813,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.id&&!(t.dataset&&(t
  if(t.dataset&&t.dataset.kb){rebind=rebind===t.dataset.kb?null:t.dataset.kb;paintL('Set');return}
  if(t.dataset&&t.dataset.bak!=null){const b=backups()[+t.dataset.bak];if(!b)return;modal('<div class="lev"><div class="li">♻️</div><h2>Вернуть копию?</h2><p>День '+b.d+' · 👥 '+fmt(b.s)+'</p><p class="mut">Текущий прогресс заменится этой копией.</p><button class="btn org" id="bkY">ВЕРНУТЬ</button><button class="btn gry" id="mOk">ОТМЕНА</button></div>');$('bkY').onclick=()=>{localStorage.setItem(KEY,b.data);location.reload()};return}
  if(t.id==='sReset'){modal('<div class="lev"><h2>Сбросить настройки?</h2><p>Графика, звук, язык и автосохранение вернутся к стандартным. Прогресс, страна и деньги не изменятся.</p><button class="btn red" id="srY">СБРОСИТЬ</button><button class="btn gry" id="mOk">ОТМЕНА</button></div>');return}
- if(t.id==='srY'){Object.assign(SET,{mv:70,fv:80,vv:90,lang:'ru',auto:2,vib:1,sh:'auto',conf:1,keys:Object.assign({},KEYDEF)});GFX.res=0;setSave();SND.on=true;SND.lvl=2;sndSave();aInit();sndVol();sndUI();setApply();GFX.fps=false;GFX.cam='norm';gfxSave();if(W&&W.camMode)W.camMode('norm');setQ('auto');Lauto();closeModal();toast('Настройки сброшены');paintL('Set');return}});
+ if(t.id==='srY'){Object.assign(SET,{mv:70,fv:80,vv:90,lang:'ru',auto:2,vib:1,sh:'auto',conf:1,cap:0,keys:Object.assign({},KEYDEF)});GFX.res=0;if(W&&W.fpsCap)W.fpsCap(0);setSave();SND.on=true;SND.lvl=2;sndSave();aInit();sndVol();sndUI();setApply();GFX.fps=false;GFX.cam='norm';gfxSave();if(W&&W.camMode)W.camMode('norm');setQ('auto');Lauto();closeModal();toast('Настройки сброшены');paintL('Set');return}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='sVv'){SET.vv=+t.value;$('sVvT').textContent=SET.vv+'%';setSave();return}if(t.id==='sMv'){SET.mv=+t.value;$('sMvT').textContent=SET.mv+'%';setSave();setApply()}else if(t.id==='sFv'){SET.fv=+t.value;$('sFvT').textContent=SET.fv+'%';setSave();setApply()}else if(t.id==='sMaster'){const v=+t.value;SND.on=v>0;if(v>0)SND.lvl=v;sndSave();aInit();sndVol();sndUI()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='sFps'){GFX.fps=t.checked;gfxSave();paintQ()}else if(t.id==='sVib'){SET.vib=t.checked?1:0;setSave()}else if(t.id==='sConf'){SET.conf=t.checked?1:0;setSave()}else if(t.id==='sImp'&&t.files&&t.files[0]){importSave(t.files[0]);t.value=''}else if(t.id==='sFv'){SFX.coin()}});
 
@@ -830,7 +835,7 @@ const DECOS={wall:{n:'Цвет стен',p:500,o:[['Тёмно-синий',0x182
 const hexS=v=>'#'+('00000'+v.toString(16)).slice(-6);
 function decoVals(){const L=S.L,d=L.deco||{};return {wall:DECOS.wall.o[d.wall||0][1],led:DECOS.led.o[d.led||0][1],floor:DECOS.floor.o[d.floor||0][1]}}
 function furnApply(){if(W&&W.furn)W.furn(S.L.furn||{},decoVals())}
-function Lw(){if(!W||W._l)return;W._l=1;W.onDoor=Ldoor;wxApply();W.onRoom=()=>setTimeout(()=>{furnApply();hud()},0);furnApply();if(W.camMode)W.camMode(GFX.cam||'norm')}
+function Lw(){if(!W||W._l)return;W._l=1;W.onDoor=Ldoor;wxApply();if(W.fpsCap)W.fpsCap(SET.cap||0);W.onRoom=()=>setTimeout(()=>{furnApply();hud()},0);furnApply();if(W.camMode)W.camMode(GFX.cam||'norm')}
 function lifeVis(){const b=$('lifeBar');if(!b)return;V3.live=!!st;const ok=!!(W&&W.canLife&&W.canLife())&&!st;b.hidden=!ok;const c=$('lbCam');if(c)c.classList.toggle('on',GFX.cam==='free')}
 function lifeSleep(){if(busy)return;say('sleep',1);if(W&&W.canLife&&W.canLife()){W.act('bed');toast('🛏️ Идёт к кровати…')}else sleep()}
 function lifeEat(){if(busy)return;if(S.money<30){toast('Не хватает денег на еду');return}say('eat',1);if(W&&W.canLife&&W.canLife()){W.act('fridge');toast('🧊 Идёт к холодильнику…')}else eat()}
@@ -848,6 +853,7 @@ function furnShop(){const L=S.L,f=L.furn||{},d=L.deco||{};let h='<div class="sec
 
 /* ================== V3.4: музыка, голоса, управление ПК/геймпад, экран, резервные копии ================== */
 if(SET.vv==null)SET.vv=90;
+if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))document.documentElement.classList.add('perf');
 const n2f=m=>440*Math.pow(2,(m-69)/12);
 const MUS={st:'',want:'menu',g:null,iv:0,step:0,next:0,bpm:90,ret:0};
 function musBus(){if(!SND.ctx)return null;if(!SND.musBus){SND.musBus=SND.ctx.createGain();SND.musBus.gain.value=SET.mv/100;SND.musBus.connect(SND.master)}return SND.musBus}
@@ -918,7 +924,7 @@ function importSave(file){const r=new FileReader();r.onload=()=>{try{const j=JSO
 function wxPick(){const m=new Date().getMonth(),r=Math.random();return (m===11||m<2)?(r<.4?'snow':r<.5?'rain':'clear'):(r<.3?'rain':'clear')}
 function wxApply(){if(W&&W.weather)W.weather(S.L.wx||'clear')}
 
-window.__saveNow=()=>{try{save()}catch(e){}};const GAME_VER='3.5';
+window.__saveNow=()=>{try{save()}catch(e){}};const GAME_VER='3.6';
 
 appEl.remove();
 load();lastLvl=lvl(S.subs);paintGames();hud();$('inNick').value=hasSave?S.nick:'';$('bCont').disabled=!hasSave;
@@ -931,7 +937,8 @@ const T=THREE,view=$('view'),canvas=$('c');
 const REV=parseInt(T.REVISION,10)||152;
 const isMob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 const DPR=window.devicePixelRatio||1;
-const renderer=new T.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'high-performance'});
+const PERF=GFX.q==='low'||(GFX.q==='auto'&&isMob)||(GFX.q==='mid'&&isMob);const HQ=['high','ultra','cine'].includes(GFX.q)||(GFX.q==='auto'&&!isMob);
+const renderer=new T.WebGLRenderer({canvas:canvas,antialias:HQ||(!isMob&&GFX.q!=='low'),powerPreference:'high-performance',stencil:false});
 if('outputColorSpace' in renderer)renderer.outputColorSpace=T.SRGBColorSpace;else if(T.sRGBEncoding!==undefined)renderer.outputEncoding=T.sRGBEncoding;
 if(T.ACESFilmicToneMapping!==undefined){renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12}
 renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -947,7 +954,7 @@ const mkTex=(cv,rep)=>{const t=setSRGB(new T.CanvasTexture(cv));t.anisotropy=max
 const dataTex=(cv,rep)=>{const t=new T.CanvasTexture(cv);t.anisotropy=maxAn;if(rep){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t};
 const cvs=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.65,metalness:.05},o||{}));
-const PM=(c,o)=>new T.MeshPhysicalMaterial(Object.assign({color:c,roughness:.5,metalness:0},o||{}));
+const PM=(c,o)=>{o=Object.assign({},o||{});const tr=o.transmission;delete o.transmission;delete o.thickness;if(tr){o.transparent=true;if(o.opacity==null)o.opacity=.3}if(PERF){['clearcoat','clearcoatRoughness','sheen','sheenColor','sheenRoughness','iridescence','ior','specularIntensity'].forEach(k=>delete o[k]);return new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:0},o))}return new T.MeshPhysicalMaterial(Object.assign({color:c,roughness:.5,metalness:0},o))};
 const BM=(c,o)=>new T.MeshBasicMaterial(Object.assign({color:c},o||{}));
 const GBox=new T.BoxGeometry(1,1,1),GCyl=new T.CylinderGeometry(1,1,1,16),GSph=new T.SphereGeometry(1,20,14);
 function box(w,h,d,mat,x,y,z,par){const m=new T.Mesh(GBox,mat);m.scale.set(w,h,d);m.position.set(x,y,z);(par||scene).add(m);return m}
@@ -1665,7 +1672,7 @@ function setHero(kind){HERO.want=kind==='model';if(!HERO.want){heroShow(false);r
 const QP={low:{pr:1,sh:0,dust:70,wx:120},mid:{pr:1.4,sh:1024,dust:160,wx:360},high:{pr:2,sh:2048,dust:240,wx:700},ultra:{pr:3,sh:4096,dust:240,wx:1100},cine:{pr:4,sh:4096,dust:240,wx:1500,ss:1.5}};
 let qAuto=isMob?((navigator.hardwareConcurrency||4)<=4?'low':'mid'):((navigator.hardwareConcurrency||4)>=8?'high':'mid'),prS=1,upTried=false;
 const qCur=()=>GFX.q==='auto'?qAuto:GFX.q;
-function applyQ(){const p=QP[qCur()]||QP.mid;let pr=Math.max(.6,Math.min(DPR,p.pr)*(GFX.q==='auto'?prS:1));if(p.ss)pr=Math.min(4,Math.max(pr,DPR*p.ss));if(GFX.res>0)pr=clamp(GFX.res/Math.max(240,view.clientHeight),.5,4);renderer.setPixelRatio(pr);WX.n=p.wx||300;if(qCur()==='cine'){key.shadow.radius=3}
+function applyQ(){const p=QP[qCur()]||QP.mid;const qq=qCur(),keepL=qq==='low'?['mon','desk']:qq==='mid'?['mon','desk','cyan','neon']:null;for(const k in lightList)lightList[k].visible=!keepL||keepL.includes(k);SCRDT=qq==='low'?.16:qq==='mid'?.1:.066;SHEVERY=qq==='low'||qq==='mid'?2:1;let pr=Math.max(.6,Math.min(DPR,p.pr)*(GFX.q==='auto'?prS:1));if(p.ss)pr=Math.min(4,Math.max(pr,DPR*p.ss));if(GFX.res>0)pr=clamp(GFX.res/Math.max(240,view.clientHeight),.5,4);renderer.setPixelRatio(pr);WX.n=p.wx||300;if(qCur()==='cine'){key.shadow.radius=3}
  const shs=SET.sh==='off'?0:SET.sh==='low'?512:SET.sh==='high'?2048:p.sh;const sh=shs>0;const chg=renderer.shadowMap.enabled!==sh||(sh&&key.shadow.mapSize.x!==shs);
  renderer.shadowMap.enabled=sh;key.castShadow=sh;if(sh&&key.shadow.mapSize.x!==shs){key.shadow.mapSize.set(shs,shs);if(key.shadow.map){key.shadow.map.dispose();key.shadow.map=null}}
  if(chg)scene.traverse(o=>{const m=o.material;if(m){(Array.isArray(m)?m:[m]).forEach(x=>x.needsUpdate=true)}});
@@ -1910,15 +1917,18 @@ function updateFx(dt){
  dg.attributes.position.needsUpdate=true}
 /* ---- главный цикл + замер FPS ---- */
 let last=performance.now(),scrT=0,fpsN=0,fpsT=0,lowRuns=0,hiRuns=0;
+let SCRDT=.066,SHEVERY=1,shF=0,FCAP=0;
 function frame(now){requestAnimationFrame(frame);if(!view.isConnected)return;const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;if(document.hidden)return;const t=now/1000;tNow=t;
  if(!ptrs.size){cam.th+=cam.vth;cam.ph+=cam.vph;cam.vth*=.9;cam.vph*=.9}
  if(CAMF){cam.ph=clamp(cam.ph,.55,1.72)}else{cam.th=clamp(cam.th,CAMLIM[0],CAMLIM[1]);cam.ph=clamp(cam.ph,.95,1.65)}cam.r=lerp(cam.r,cam.rT,1-Math.exp(-dt*2.2));
  tgt.y=lerp(tgt.y,V3.live?1.12:1.08,1-Math.exp(-dt*2));const bx=WALK.lie>.5?1.9:S0.position.x,bz=WALK.lie>.5?2.8:S0.position.z,fx=!WALK.mode?0:WALK.act?bx*.9:bx*.6,fz=!WALK.mode?.1:WALK.act?bz-.3:.1+(bz-.9)*.6;tgt.x=lerp(tgt.x,fx,1-Math.exp(-dt*1.8));tgt.z=lerp(tgt.z,fz,1-Math.exp(-dt*1.8));
- scrT+=dt;if(scrT>.066){scrT=0;drawScreens(now)}
+ if(FCAP>0&&raw<1/FCAP-.004){last=now-raw*1000;return}
+ scrT+=dt;if(scrT>SCRDT){scrT=0;drawScreens(now)}
+ shF++;if(renderer.shadowMap.enabled){renderer.shadowMap.autoUpdate=false;if(shF%SHEVERY===0)renderer.shadowMap.needsUpdate=true}
  animate(dt,t);updateFx(dt);applyCam(t);renderer.render(scene,camera);
  if(raw<1){fpsN++;fpsT+=raw}
  if(fpsT>=2){const fps=fpsN/fpsT;fpsN=0;fpsT=0;if(W&&W.onFps)W.onFps(fps);
-  if(GFX.q==='auto'){if(fps<27){lowRuns++;hiRuns=0;if(prS>.7){prS=Math.max(.6,prS-.15);applyQ()}else if(qAuto==='high'){qAuto='mid';applyQ()}else if(qAuto==='mid'){qAuto='low';prS=1;applyQ()}}
+  if(GFX.q==='auto'){if(fps<(isMob?38:45)&&!(FCAP>0&&fps>FCAP*.85)){lowRuns++;hiRuns=0;if(prS>.7){prS=Math.max(.6,prS-.15);applyQ()}else if(qAuto==='high'){qAuto='mid';applyQ()}else if(qAuto==='mid'){qAuto='low';prS=1;applyQ()}}
    else if(fps>56){hiRuns++;lowRuns=0;if(prS<1){prS=Math.min(1,prS+.1);applyQ()}else if(hiRuns>=4&&qAuto==='low'&&!upTried){upTried=true;qAuto='mid';applyQ()}}else{hiRuns=0}}}}
 applyQ();setOwned();drawScreens(performance.now());requestAnimationFrame(frame);
 /* ---- API для логики игры ---- */
@@ -1933,6 +1943,7 @@ W={
  chat:function(){if(tNow-V3.chatAt>2.5&&Math.random()<.55){V3.chatAt=tNow;if(Math.random()<.35)V3.smileAt=tNow}},
  smile:function(){V3.smileAt=tNow},
  quality:function(){prS=1;upTried=false;applyQ()},
+ fpsCap:function(v){FCAP=+v||0},perf:PERF,
  room:function(n){setRoom(n)},
  hero:function(k){setHero(k)},
  onFps:null,onDoor:null,onRoom:null,
