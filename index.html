@@ -266,6 +266,59 @@ html.perf .seg.s6{grid-template-columns:repeat(4,1fr)}
 .relb{margin:6px 0 4px;font-weight:800;font-size:13px}.npcA{display:grid;gap:6px;margin:8px 0}
 span.lv{font-size:9.5px;font-weight:900;color:#fff;background:#ff2f55;border-radius:5px;padding:1px 5px;vertical-align:middle}
 .dcs button span{white-space:nowrap}
+/* ===== V3.8: Астра, телефон, банк ===== */
+#astraB{position:fixed;left:calc(10px + env(safe-area-inset-left));top:120px;z-index:40;display:flex;align-items:flex-start;gap:8px;pointer-events:none}
+#astraB[hidden]{display:none}
+#astraI{pointer-events:auto;width:50px;height:50px;border-radius:50%;padding:0;border:2px solid var(--neo);background:#070b18;box-shadow:0 0 14px rgba(39,211,255,.55);cursor:pointer;animation:asF 3.6s ease-in-out infinite;touch-action:manipulation}
+#astraI svg{width:100%;height:100%;display:block;border-radius:50%}
+@keyframes asF{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+#astraT{pointer-events:auto;max-width:min(300px,62vw);padding:9px 12px;border-radius:4px 14px 14px 14px;background:linear-gradient(135deg,rgba(30,50,100,.96),rgba(10,18,40,.96));border:1px solid var(--neo);color:#eaf6ff;font-size:12.5px;font-weight:700;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.45);cursor:pointer}
+#astraT[hidden]{display:none}
+#astraT.pop,.aAns.pop{animation:asP .3s ease-out}
+@keyframes asP{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+#chatBody .ln.as{border-radius:8px;padding:4px 8px;background:linear-gradient(90deg,rgba(190,110,255,.22),rgba(39,211,255,.1));border-left:3px solid #c77dff}
+#chatBody .ln.as b{color:#e0a8ff!important}
+.apan .aav,.lev .aav{width:84px;height:84px;margin:0 auto 6px;border-radius:50%;border:2px solid var(--neo);box-shadow:0 0 22px rgba(39,211,255,.45);overflow:hidden}
+.aav svg{width:100%;height:100%;display:block}
+.aAns{white-space:pre-line;text-align:left;font-size:13.5px;line-height:1.45;padding:10px 12px;margin:8px 0 10px;border-radius:4px 14px 14px 14px;background:rgba(39,211,255,.1);border:1px solid var(--ln)}
+.aq{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.aq button{flex:1 1 45%;min-height:38px;border-radius:12px;border:1px solid var(--ln);background:rgba(12,24,46,.85);color:var(--tx);font-size:12px;font-weight:700;padding:6px 8px;text-align:left}
+.aq button:active{border-color:var(--neo)}
+.wn{text-align:left;font-size:13px;line-height:1.6;margin:8px 0 12px}
+.phone{max-width:420px;margin:0 auto;border-radius:26px;border:2px solid rgba(120,190,255,.35);background:linear-gradient(180deg,#0b1430,#050913);padding:8px 10px 6px;box-shadow:inset 0 0 0 4px #02040a,0 10px 30px rgba(0,0,0,.5)}
+.phSt{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--mut);padding:2px 10px 6px}
+.phScr{min-height:300px}
+.phScr h3{margin:4px 2px 10px;font-size:16px}
+.phClock{text-align:center;padding:14px 4px 10px}
+.phClock b{display:block;font-size:22px}.phClock small{color:var(--mut);font-size:12px}
+.phApps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 12px}
+.phApps button{background:none;border:0;color:var(--tx);display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 0;cursor:pointer;touch-action:manipulation}
+.phApps b{position:relative;width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(145deg,rgba(43,123,255,.45),rgba(12,24,60,.9));border:1px solid var(--ln);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.phApps button:active b{transform:scale(.93);border-color:var(--neo)}
+.phApps em{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--live);color:#fff;font-size:11px;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.phApps span{font-size:10.5px;font-weight:800}
+.phNote{margin:4px 0 8px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--ln);cursor:pointer}
+.phNote b{display:block;font-size:12.5px}.phNote small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phBack{background:none;border:0;color:var(--neo);font-size:14px;font-weight:800;padding:6px 2px;cursor:pointer}
+.phChat{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.bub{align-self:flex-start;max-width:82%;padding:8px 11px;border-radius:4px 14px 14px 14px;background:rgba(255,255,255,.08);border:1px solid var(--ln);font-size:13px;line-height:1.35}
+.bub.me{align-self:flex-end;border-radius:14px 4px 14px 14px;background:rgba(39,211,255,.2);border-color:var(--neo)}
+.bub small{display:block;font-size:10px;color:var(--mut);margin-bottom:2px}
+.mailc p{margin:6px 0 4px;font-size:12.5px;line-height:1.4}
+.mailc.rd{opacity:.72}
+.btn.sm{height:34px;min-height:34px;font-size:12px;padding:0 12px;width:auto}
+.calc.today{border-color:var(--neo);background:rgba(39,211,255,.12)}
+.calc .ico b{font-size:18px}
+.bcard{position:relative;margin:4px 0 12px;padding:16px;border-radius:18px;min-height:96px;background:linear-gradient(130deg,#1d3d8f,#0b1638 55%,#2a0f4d);border:1px solid rgba(120,190,255,.4);box-shadow:0 8px 24px rgba(0,0,0,.4);overflow:hidden}
+.bcard:after{content:'';position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(39,211,255,.35),transparent 70%)}
+.bcard small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#9fd3ff}
+.bcard b{display:block;font-size:24px;margin:10px 0 6px}
+.bcard span{font-size:12px;color:#cfe6ff}
+.curs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.curs button{height:32px;min-width:50px;border-radius:10px;border:1px solid var(--ln);background:rgba(12,24,46,.85);color:var(--tx);font-size:12px;font-weight:800}
+.curs button.on{border-color:var(--neo);background:rgba(39,211,255,.25)}
+.curs button.off{opacity:.35}
+.rate{font-size:16px;font-weight:900;text-align:center;margin:6px 0 10px;color:#7fe0ff}
 
 </style></head><body>
 <div id="splash"><div class="sp"><img src="icon-192.png" alt=""><div class="t">СИМУЛЯТОР<small>СТРИМЕРА</small></div><div class="b"><i></i></div></div></div>
@@ -944,7 +997,7 @@ function importSave(file){const r=new FileReader();r.onload=()=>{try{const j=JSO
 function wxPick(){const m=new Date().getMonth(),r=Math.random();return (m===11||m<2)?(r<.4?'snow':r<.5?'rain':'clear'):(r<.3?'rain':'clear')}
 function wxApply(){if(W&&W.weather)W.weather(S.L.wx||'clear')}
 
-window.__saveNow=()=>{try{save()}catch(e){}};const GAME_VER='3.7';
+window.__saveNow=()=>{try{save()}catch(e){}};const GAME_VER='3.8';
 
 /* ================== V3.7: СТРИМЫ 2.0, ВИДЕО И SHORTS, 36 БЛОГЕРОВ, ВНЕШНОСТЬ ================== */
 /* ---------- зрители с характерами и живой чат ---------- */
@@ -1094,6 +1147,205 @@ let lastSits=0;const _emit=Lemit;Lemit=function(e,d){if(e==='stream'&&d)d.sits=l
  A('best1',C[8],'💞','Лучший друг','Отношения 60+ с одним NPC',()=>Math.max(0,...(L().npc||[]).map(n=>n.rel||0)),60,1);A('battle1',C[4],'⚔️','Победа в баттле','Выиграть баттл у NPC',()=>L().cnt.battleW||0,1,1);A('battle10',C[4],'🗡️','Гроза блогеров','10 побед в баттлах',()=>L().cnt.battleW||0,10,3);
  A('meet3',C[7],'🍻','Тусовщик','Сходить на 3 встречи блогеров',()=>L().cnt.meet||0,3,1);A('guest5',C[8],'🏠','Гостеприимный','Принять 5 гостей',()=>L().cnt.guests||0,5,1);A('look1',C[0],'👕','Новый образ','Изменить внешность',()=>L().cnt.look||0,1,0);
  ACHL.forEach(a=>ACHM[a.id]=a)})();
+
+/* ================== V3.8: АСТРА, ТЕЛЕФОН И БАНК ================== */
+Object.assign(VOXF,{a_greet:['a_greet'],a_start:['a_start'],a_don:['a_don'],a_big:['a_big'],a_tired:['a_tired'],a_food:['a_food'],a_bill:['a_bill'],a_video:['a_video'],a_lvl:['a_lvl'],a_end:['a_end'],a_msg:['a_msg'],a_bank:['a_bank'],a_cheer:['a_cheer'],a_rate:['a_rate'],a_troll:['a_troll'],a_sub:['a_sub']});
+if(SET.astra==null)SET.astra=1;if(SET.astraV==null)SET.astraV=1;if(SET.astraT==null)SET.astraT=2;
+const ASTRA_SVG='<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="asBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16244a"/><stop offset="1" stop-color="#070b18"/></linearGradient><linearGradient id="asH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2f7a"/><stop offset="1" stop-color="#1b1640"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="url(#asBg)"/><path d="M12 58c1-16 6-30 20-31s19 15 20 31z" fill="url(#asH)"/><path d="M17 64c2-9 8-13 15-13s13 4 15 13z" fill="#2bb8e8"/><ellipse cx="32" cy="33" rx="12" ry="13.5" fill="#f4d3bf"/><path d="M19 33c-1-12 5-19 13-19s15 6 13 19c-2-6-6-10-13-10-5 3-9 6-13 10z" fill="url(#asH)"/><path d="M40 17c4 3 6 9 5 16-1-4-3-7-5-9z" fill="#2bb8e8" opacity=".9"/><ellipse cx="27" cy="35" rx="2.2" ry="2.8" fill="#1b1f3a"/><ellipse cx="37" cy="35" rx="2.2" ry="2.8" fill="#1b1f3a"/><circle cx="27.8" cy="34" r=".8" fill="#fff"/><circle cx="37.8" cy="34" r=".8" fill="#fff"/><path d="M29 41.5q3 2.2 6 0" stroke="#c76a6a" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M46 14l1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z" fill="#ffd166"/></svg>';
+
+/* ---------- состояние ---------- */
+function L38(){const L=S.L;if(!L.as)L.as={met:0,n:0};if(!L.ph)L.ph={msg:[],mail:[],mid:1};if(!L.bank)L.bank={acc:{},dep:[],loan:0,hist:[],inc:0,taxD:S.day,dr:{},did:1,on:0};return L}
+const _Linit38=Linit;Linit=function(){_Linit38();L38()};
+
+/* ---------- курсы валют ---------- */
+const RFB={USD:1,EUR:.86,RUB:80,KZT:515,CNY:7.15,GBP:.75,JPY:150,TRY:41,AED:3.67,UZS:12500,KGS:87.4,BYN:3.1,UAH:41.5,KRW:1400,INR:86,BRL:5.5,CAD:1.38,AUD:1.53,CHF:.8,PLN:3.7,GEL:2.7,AZN:1.7,AMD:390,TJS:10.5,MNT:3500,THB:33,VND:26000,IDR:16500,EGP:49,MXN:18.5,TMT:3.5,MDL:17};
+const BANKCUR=['USD','EUR','RUB','KZT','CNY','GBP','JPY','TRY','AED','UZS','KGS','BYN','UAH','KRW'];
+let RT={r:RFB,t:0,src:'fb'};try{const x=JSON.parse(localStorage.getItem('streamer3d_rates')||'null');if(x&&x.r&&x.r.USD===1)RT=x}catch(e){}
+let rtBusy=false;
+function ratesLoad(force){if(rtBusy)return;if(!force&&RT.src==='api'&&Date.now()-(RT.got||0)<6*3600e3)return;if(!navigator.onLine)return;rtBusy=true;
+ fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'}).then(r=>r.json()).then(j=>{rtBusy=false;if(j&&j.result==='success'&&j.rates&&j.rates.USD===1){const old=RT.r;RT={r:j.rates,t:(j.time_last_update_unix||0)*1000,got:Date.now(),src:'api'};try{localStorage.setItem('streamer3d_rates',JSON.stringify(RT))}catch(e){}
+  if(S.L&&old&&old.USD&&RT.src==='api'){const L=S.L;const h=L.cur;if(old[h]&&RT.r[h]&&Math.abs(RT.r[h]/old[h]-1)>.005&&Math.random()<.6)aBubble('💱 Курсы валют обновились. Может, пора обменять?',()=>phOpen('bank','ex'),'rate')}
+  if(tab==='Phone')paintL('Phone')}}).catch(()=>{rtBusy=false;if(force)toast('Нет связи: курс не обновлён')})}
+const rateOf=c=>{const b=RT.r[c]||RFB[c];if(!b)return 0;const d=(S.L&&S.L.bank&&S.L.bank.dr[c])||0;return c==='USD'?1:b*(1+d)};
+const canCur=c=>rateOf(c)>0;
+function conv(v,a,b){const ra=rateOf(a),rb=rateOf(b);if(!ra||!rb)return 0;return v/ra*rb}
+function cfmt(v,c){const d=Math.abs(v)<100&&c!=='JPY'&&c!=='KRW'?2:0;let s;try{s=new Intl.NumberFormat('ru',{maximumFractionDigits:d,minimumFractionDigits:d}).format(v)}catch(e){s=v.toFixed(d)}return s+' '+curSym(c)}
+function rtLabel(){if(RT.src!=='api')return 'Примерные курсы (нет интернета) + игровые колебания';const dt=new Date(RT.t||RT.got);return 'Реальный курс open.er-api.com на '+dt.toLocaleDateString('ru')+' + игровые колебания дня'}
+function rtDay(){const B=S.L.bank;BANKCUR.concat([S.L.cur]).forEach(c=>{if(c==='USD')return;const g=(Math.random()+Math.random()+Math.random()-1.5)*.006;B.dr[c]=clamp((B.dr[c]||0)+g,-.05,.05)})}
+
+/* ---------- банк: операции ---------- */
+function bHist(t,v,c){const B=S.L.bank;B.hist.unshift({d:S.day,t:t,v:Math.round(v*100)/100,c:c});if(B.hist.length>40)B.hist.length=40}
+const accGet=c=>c===S.L.cur?S.money:(S.L.bank.acc[c]||0);
+function accAdd(c,v){if(c===S.L.cur){S.money=Math.max(0,Math.round(S.money+v))}else{const a=S.L.bank.acc;a[c]=Math.max(0,Math.round(((a[c]||0)+v)*100)/100);if(a[c]<.005)delete a[c]}}
+const FEE=.015;
+function bExchange(a,b,v){if(a===b||!(v>0))return toast('Укажи сумму');if(!canCur(a)||!canCur(b))return toast('Для этой валюты курс недоступен');if(accGet(a)+1e-9<v)return toast('Недостаточно средств');const out=conv(v,a,b)*(1-FEE);if(out<.01)return toast('Слишком маленькая сумма');
+ accAdd(a,-v);accAdd(b,out);if(a===S.L.cur)ledger('Обмен валюты',-v);if(b===S.L.cur)ledger('Обмен валюты',out);bHist('💱 '+a+' → '+b+': '+cfmt(v,a),out,b);S.L.cnt.fx=(S.L.cnt.fx||0)+1;SFX.coin();toast('💱 Получено '+cfmt(out,b));hud();save();LachCheck()}
+const DEPS=[[3,.015],[7,.045],[30,.25]];
+function bDeposit(i,v){const L=S.L,B=L.bank;v=Math.floor(v);if(!(v>=100))return toast('Минимальный вклад 100'+CUR);if(B.dep.length>=3)return toast('Не больше трёх вкладов сразу');if(S.money<v)return toast('Недостаточно денег');const p=DEPS[i];
+ S.money-=v;ledger('Вклад открыт',-v);B.dep.push({id:B.did++,v:v,c:L.cur,end:S.day+p[0],r:p[1],dd:p[0]});bHist('🏦 Вклад на '+p[0]+' дн.',-v,L.cur);SFX.coin();toast('🏦 Вклад открыт до дня '+(S.day+p[0]));L.cnt.dep=(L.cnt.dep||0)+1;hud();save();LachCheck()}
+function bDepClose(id){const B=S.L.bank,d=B.dep.find(x=>x.id===id);if(!d)return;B.dep=B.dep.filter(x=>x!==d);const back=d.c===S.L.cur?d.v:conv(d.v,d.c,S.L.cur);accAdd(S.L.cur,back);ledger('Вклад закрыт досрочно',back);bHist('🏦 Досрочно, без процентов',back,S.L.cur);toast('Вклад закрыт без процентов');hud();save()}
+const loanLim=()=>Math.round(3000+curL()*800+Math.min(200000,S.subs*.5));
+function bLoan(v){const B=S.L.bank;v=Math.floor(v);if(!(v>0))return toast('Укажи сумму');if(B.loan+v>loanLim())return toast('Лимит кредита: '+money(loanLim()));B.loan+=v;S.money+=v;ledger('Кредит',v);bHist('💳 Кредит получен',v,S.L.cur);toast('💳 Получено '+money(v)+'. Проценты: 5% в неделю');hud();save()}
+function bRepay(v){const B=S.L.bank;v=Math.min(Math.floor(v),B.loan,S.money);if(!(v>0))return toast(B.loan?'Недостаточно денег':'Кредита нет');B.loan-=v;S.money-=v;ledger('Погашение кредита',-v);bHist('💳 Погашение',-v,S.L.cur);if(!B.loan){S.L.cnt.loanOk=1;toast('✅ Кредит погашен полностью')}else toast('Погашено '+money(v));hud();save();LachCheck()}
+const _ledger38=ledger;ledger=function(n,v){_ledger38(n,v);if(v>0&&S.L&&S.L.bank&&!/Обмен|Вклад|Кредит/.test(n))S.L.bank.inc+=v};
+function bDay(){const L=S.L,B=L.bank;rtDay();
+ B.dep.slice().forEach(d=>{if(S.day>=d.end){B.dep=B.dep.filter(x=>x!==d);const tot=d.v*(1+d.r);const back=d.c===L.cur?tot:conv(tot,d.c,L.cur);accAdd(L.cur,back);ledger('Вклад с процентами',back);bHist('🏦 Вклад закрыт, +'+Math.round(d.r*100)+'%',back,L.cur);mailAdd('🏦 Неон Банк','Вклад закрыт','Вклад на '+d.dd+' дн. закрыт. На счёт зачислено '+money(back)+' (из них проценты '+money(back-d.v)+').','bank');aVoice('bank',2500);L.cnt.depOk=(L.cnt.depOk||0)+1}});
+ if(S.day-B.taxD>=7){B.taxD=S.day;const tax=Math.round(B.inc*.04);B.inc=0;let txt='';if(tax>0){const pd=Math.min(S.money,tax);S.money-=pd;_ledger38('Налог 4%',-pd);bHist('🧾 Налог 4% с дохода за неделю',-pd,L.cur);if(pd<tax)L.bill.debt+=tax-pd;txt='Налог 4% с дохода за неделю: '+money(tax)+'.'}
+  if(B.loan>0){const i=Math.round(B.loan*.05);B.loan+=i;bHist('💳 Проценты по кредиту 5%',-i,L.cur);txt+=' Проценты по кредиту: '+money(i)+', долг '+money(B.loan)+'.'}
+  if(txt)mailAdd('🧾 Налоговая служба','Недельный отчёт',txt.trim(),'bank')}}
+
+/* ---------- телефон: сообщения, почта, новости ---------- */
+const PHN={app:'home',th:null,bt:'acc',ex:{a:null,b:'USD'}};
+function msgAdd(f,av,t,o){const P=S.L.ph;P.msg.push(Object.assign({id:P.mid++,f:f,av:av,t:t,d:S.day,in:1,rd:0},o||{}));if(P.msg.length>120)P.msg.splice(0,P.msg.length-120)}
+function mailAdd(f,s,t,go){const P=S.L.ph;P.mail.unshift({id:P.mid++,f:f,s:s,t:t,d:S.day,rd:0,go:go||''});if(P.mail.length>40)P.mail.length=40}
+const phUnread=()=>{const P=S.L&&S.L.ph;if(!P)return 0;return P.msg.filter(m=>m.in&&!m.rd).length+P.mail.filter(m=>!m.rd).length};
+const MT={
+ hi:['Привет! Видел твой последний стрим 🔥','Йо! Как дела на канале?','Привет, коллега! Давно не общались','Хэй, смотрю твои Shorts — круто 👍'],
+ fr:['Слушай, давай как-нибудь коллаб в {g}?','Если нужна помощь с монтажом — пиши','Сегодня зарейдю тебя после эфира 😉','Твой чат самый добрый, честно','Видел, у тебя рост подписчиков. Поздравляю!'],
+ rv:['Ну что, догоняешь? 😏','Мой эфир вчера собрал больше твоего','В {g} я всё равно сильнее','Не расслабляйся, я рядом в рейтинге'],
+ tox:['Твой контент — скукота','Кто тебя вообще смотрит?','Без обид, но микрофон у тебя так себе']};
+const fillG=t=>t.replace('{g}',(GAMES[S.game]||{n:'игре'}).n);
+function phDay(){const L=S.L;const fr=L.npc.filter(n=>(n.rel||0)>=30),mid=L.npc.filter(n=>(n.rel||0)>-10&&(n.rel||0)<30),rv=L.npc.filter(n=>(n.rel||0)<=-30);let k=0;
+ shuf(fr).slice(0,2).forEach(n=>{if(Math.random()<.45){msgAdd(n.n,n.av,fillG(pick(MT.fr)),{npc:1});k++}});
+ if(mid.length&&Math.random()<.5){const n=pick(mid);msgAdd(n.n,n.av,fillG(pick(MT.hi)),{npc:1});k++}
+ if(rv.length&&Math.random()<.3){const n=pick(rv);msgAdd(n.n,n.av,fillG(pick(n.ch==='токсичный'?MT.tox:MT.rv)),{npc:1});k++}
+ const tip=aTipDay();if(tip&&SET.astra){msgAdd('Астра','✨',tip,{as:1});k++}
+ if(L.offer&&L.offer!==L.ph.offM){L.ph.offM=L.offer;mailAdd('📨 '+L.offer.b,'Предложение о рекламе',L.offer.d+'. Оплата '+money(L.offer.pay)+'. Ответить можно в разделе «Задания».','Tasks')}
+ const h=L.cur;if(RT.src==='api'&&canCur(h)&&h!=='USD'){const d=(L.bank.dr[h]||0)*100;if(Math.abs(d)>2&&Math.random()<.4)newsAdd((d>0?'📉 Доллар подорожал':'📈 Доллар подешевел')+' к '+h+' на '+Math.abs(d).toFixed(1)+'% (игровое колебание)')}
+ if(k&&SET.astra)setTimeout(()=>{aBubble('📱 Тебе пришло новое сообщение. Загляни в телефон.',()=>phOpen('msg'),'msg');aVoice('msg',600)},2500)}
+const RP={npc:[['Спасибо! 🙌',3],['Давай коллаб!',2,'coop'],['Не сейчас',-2]],rv:[['Посмотрим 😎',0],['Вызов принят! ⚔️',-1,'battle'],['Игнор',-1]],as:[['Спасибо, Астра!',0],['Поняла 👍',0]]};
+function phReply(id,i){const P=S.L.ph,m=P.msg.find(x=>x.id===id);if(!m||m.rp)return;const n=m.npc?npcBy(m.f):null;const set=m.as?RP.as:n&&(n.rel||0)<=-30?RP.rv:RP.npc;const o=set[i];if(!o)return;m.rp=1;P.msg.push({id:P.mid++,f:m.f,av:m.av,t:o[0],d:S.day,in:0,rd:1});
+ if(n){relAdd(n.n,o[1]);if(o[2]==='coop'){if(!S.L.coop&&(n.rel||0)>=20){S.L.coop={n:n.n};setTimeout(()=>{msgAdd(n.n,n.av,'Давай! Позови меня на следующий стрим 🤜🤛',{npc:1,rp:1});if(tab==='Phone')paintL('Phone')},1200);toast('🤜 Коллаб с NPC '+n.n+' на следующем стриме')}else setTimeout(()=>{msgAdd(n.n,n.av,'Пока не могу, давай позже',{npc:1,rp:1});if(tab==='Phone')paintL('Phone')},1200)}
+  if(o[2]==='battle'&&!S.L.battle){S.L.battle={n:n.n};toast('⚔️ Баттл с NPC '+n.n+' на следующем стриме')}}
+ S.L.cnt.reply=(S.L.cnt.reply||0)+1;save();paintL('Phone');LachCheck()}
+function phOpen(app,sub){PHN.app=app||'home';if(app==='bank'&&sub)PHN.bt=sub;if(app==='as'){aPanel();return}closeModal();if(tab!=='Phone')setTab('Phone');else paintL('Phone')}
+
+/* ---------- страница телефона ---------- */
+LPAGES.Phone=1;HUB.splice(1,0,['Phone','📱']);HK.Phone='phone';LTITLE.Phone='📱 ТЕЛЕФОН';
+Object.assign(TXT.ru,{phone:'Телефон'});Object.assign(TXT.en,{phone:'Phone'});Object.assign(TXT.kk,{phone:'Телефон'});
+const _hub38=PAINT.Hub;PAINT.Hub=function(){let h=_hub38();const n=phUnread();if(n)h=h.replace('data-lgo="Phone"><b>📱</b>','data-lgo="Phone"><b>📱</b><em>'+n+'</em>');return h};
+const PAPPS=[['msg','💬','Сообщения'],['mail','✉️','Почта'],['news','📰','Новости'],['cal','📅','Календарь'],['bank','🏦','Банк'],['fx','💱','Обмен'],['as','✨','Астра'],['vid','🎬','Видео']];
+function phThreads(){const P=S.L.ph,m={};P.msg.forEach(x=>{const t=m[x.f]||(m[x.f]={f:x.f,av:x.av,last:x,un:0});t.last=x;if(x.in&&!x.rd)t.un++});return Object.values(m).sort((a,b)=>b.last.id-a.last.id)}
+const phBack='<button class="phBack" data-ph="home">‹ Назад</button>';
+PAINT.Phone=function(){L38();const L=S.L,P=L.ph,a=PHN.app;let h='<div class="phone"><div class="phSt"><span>День '+S.day+'</span><span>'+(RT.src==='api'?'📶':'📵')+' 🔋 '+Math.round(S.energy)+'%</span></div><div class="phScr">';
+ if(a==='home'){const un={msg:P.msg.filter(m=>m.in&&!m.rd).length,mail:P.mail.filter(m=>!m.rd).length};
+  h+='<div class="phClock"><b>'+hx(S.nick)+'</b><small>'+flag(L.cc)+' '+hx(cName(L.cc))+' · баланс '+money(S.money)+'</small></div><div class="phApps">'+PAPPS.map(x=>'<button data-ph="'+x[0]+'"><b>'+x[1]+(un[x[0]]?'<em>'+un[x[0]]+'</em>':'')+'</b><span>'+x[2]+'</span></button>').join('')+'</div>';
+  const last=P.msg.filter(m=>m.in).slice(-1)[0];if(last)h+='<div class="phNote" data-ph="th:'+hx(last.f)+'"><b>'+last.av+' '+hx(last.f)+'</b><small>'+hx(last.t)+'</small></div>'}
+ else if(a==='msg'){const T=phThreads();h+=phBack+'<h3>💬 Сообщения</h3>'+(T.map(t=>'<div class="card cr" data-ph="th:'+hx(t.f)+'"><div class="ico">'+t.av+'</div><div class="tx"><b>'+hx(t.f)+(t.last.npc?' <i class="npc">NPC</i>':'')+(t.un?' <span class="lv">'+t.un+'</span>':'')+'</b><small>'+(t.last.in?'':'Ты: ')+hx(t.last.t)+'</small></div></div>').join('')||'<p class="mut">Сообщений пока нет. Они приходят каждый игровой день от блогеров и Астры.</p>')}
+ else if(a.indexOf('th:')===0){const f=a.slice(3),ms=P.msg.filter(m=>m.f===f);ms.forEach(m=>m.rd=1);const lastIn=ms.filter(m=>m.in).slice(-1)[0];const n=npcBy(f);const set=lastIn&&lastIn.as?RP.as:n&&(n.rel||0)<=-30?RP.rv:RP.npc;
+  h+='<button class="phBack" data-ph="msg">‹ Чаты</button><h3>'+(ms[0]?ms[0].av:'')+' '+hx(f)+(n?' <i class="npc">NPC</i>':'')+'</h3>'+(n?'<p class="mut">Отношения: <span style="color:'+relLabel(n.rel||0)[1]+'">'+relLabel(n.rel||0)[0]+'</span></p>':'')+'<div class="phChat">'+ms.slice(-25).map(m=>'<div class="bub'+(m.in?'':' me')+'"><small>День '+m.d+'</small>'+hx(m.t)+'</div>').join('')+'</div>';
+  if(lastIn&&!lastIn.rp&&ms[ms.length-1]===lastIn)h+='<div class="vopt">'+set.map((o,i)=>'<button data-phr="'+lastIn.id+':'+i+'">'+hx(o[0])+'</button>').join('')+'</div>';
+  if(n)h+='<button class="btn gry" data-npc2="'+hx(n.n)+'">👤 Профиль блогера</button>'}
+ else if(a==='mail'){h+=phBack+'<h3>✉️ Почта</h3>'+(P.mail.map(m=>'<div class="card mailc'+(m.rd?' rd':'')+'"><div class="tx"><b>'+(m.rd?'':'🔵 ')+hx(m.s)+'</b><small>'+hx(m.f)+' · день '+m.d+'</small><p>'+hx(m.t)+'</p>'+(m.go?'<button class="btn gry sm" data-phgo="'+m.go+'">Открыть</button>':'')+'</div></div>').join('')||'<p class="mut">Писем нет</p>');P.mail.forEach(m=>m.rd=1)}
+ else if(a==='news'){const N=(L.news||[]).slice(0,25);h+=phBack+'<h3>📰 Новости</h3><div class="card"><div class="ico">'+GAMES[L.trend.g].i+'</div><div class="tx"><b>Тренд недели: '+GAMES[L.trend.g].n+'</b><small>Стримы и видео по этой игре получают больше просмотров</small></div></div>'+(N.map(n=>'<div class="lled"><span>День '+n.d+' · '+hx(n.t)+'</span></div>').join('')||'<p class="mut">Новости появляются каждый игровой день</p>')}
+ else if(a==='cal'){h+=phBack+'<h3>📅 Календарь</h3>';for(let d=S.day;d<S.day+8;d++){const ev=calDay(d);h+='<div class="card calc'+(d===S.day?' today':'')+'"><div class="ico"><b>'+d+'</b></div><div class="tx"><b>'+(d===S.day?'Сегодня':d===S.day+1?'Завтра':'День '+d)+'</b><small>'+(ev.length?ev.join(' · '):'Свободный день')+'</small></div></div>'}}
+ else if(a==='bank'||a==='fx'){if(a==='fx'){PHN.app='bank';PHN.bt='ex'}h+=bankHTML()}
+ else if(a==='vid'){PHN.app='home';setTimeout(()=>setTab('Vid'),0)}
+ h+='</div><div class="phNav"><button data-ph="home" aria-label="Домой"></button></div></div>';return h};
+function calDay(d){const L=S.L,e=[];if(L.bill.next===d)e.push('🧾 Счета');if(d-L.bank.taxD===7)e.push('🧾 Налог 4%');if(d%7===3)e.push('🤝 Встреча блогеров');if(wkOf(d)!==wkOf(d-1))e.push('📈 Новый тренд');if((d-1)%SEASON===0&&d>1)e.push('🗓️ Новый сезон');L.bank.dep.forEach(x=>{if(x.end===d)e.push('🏦 Вклад закрывается')});L.contracts.forEach(c=>{if(c.dl===d)e.push('📄 Срок: '+c.b)});if(L.coop&&d===S.day)e.push('🤜 Коллаб: '+L.coop.n);if(L.battle&&d===S.day)e.push('⚔️ Баттл: '+L.battle.n);return e}
+function bankHTML(){const L=S.L,B=L.bank,c0=L.cur;const tabs=[['acc','Счета'],['ex','Обмен'],['dep','Вклады'],['loan','Кредит'],['hist','История']];
+ let h=phBack+'<div class="bcard"><small>НЕОН БАНК · игровой банк</small><b>'+cfmt(S.money,c0)+'</b><span>'+hx(S.nick)+' · •••• '+String(S.day).padStart(4,'0')+'</span></div><div class="chipsR">'+tabs.map(t=>'<button data-bt="'+t[0]+'" class="'+(PHN.bt===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</div>';
+ const t=PHN.bt;
+ if(t==='acc'){const ac=Object.keys(B.acc);let tot=S.money;ac.forEach(c=>tot+=conv(B.acc[c],c,c0)||0);h+='<div class="card"><div class="ico">'+hx(curSym(c0))+'</div><div class="tx"><b>'+cfmt(S.money,c0)+'</b><small>Основной счёт · '+hx(curName(c0))+'</small></div></div>'+ac.map(c=>'<div class="card"><div class="ico">'+hx(curSym(c))+'</div><div class="tx"><b>'+cfmt(B.acc[c],c)+'</b><small>'+hx(curName(c))+' · ≈ '+cfmt(conv(B.acc[c],c,c0),c0)+'</small></div></div>').join('')+'<p class="mut">Всего ≈ '+cfmt(tot,c0)+(B.dep.length?' + вклады '+B.dep.length:'')+(B.loan?' · долг по кредиту '+money(B.loan):'')+'</p>'+(ac.length?'':'<p class="mut">Валютных счетов нет. Открой их через «Обмен».</p>')}
+ else if(t==='ex'){const E=PHN.ex;if(!E.a)E.a=c0;if(E.b===E.a)E.b=E.a==='USD'?'EUR':'USD';const list=[c0].concat(BANKCUR.filter(c=>c!==c0));const chip=(k,v)=>'<div class="curs">'+list.map(c=>'<button data-ex="'+k+':'+c+'" class="'+(v===c?'on':'')+(canCur(c)?'':' off')+'">'+c+'</button>').join('')+'</div>';
+  const have=accGet(E.a);const r=conv(1,E.a,E.b);h+='<div class="sec">ОТДАЮ · есть '+cfmt(have,E.a)+'</div>'+chip('a',E.a)+'<div class="sec">ПОЛУЧАЮ</div>'+chip('b',E.b)+(canCur(E.a)&&canCur(E.b)?'<p class="rate">'+(r>=1?'1 '+E.a+' = '+(r>=100?Math.round(r):r.toPrecision(4))+' '+E.b:'1 '+E.b+' = '+(1/r>=100?Math.round(1/r):(1/r).toPrecision(4))+' '+E.a)+'</p>':'<p class="mut">Для этой валюты курс недоступен</p>')+
+   '<div class="lrow"><input id="exV" type="number" inputmode="decimal" min="0" placeholder="Сумма в '+E.a+'"></div><div class="vopt">'+[25,50,100].map(p=>'<button data-exp="'+p+'">'+p+'%</button>').join('')+'</div><button class="btn grn" id="exGo">💱 ОБМЕНЯТЬ</button><p class="mut">Комиссия 1,5%. '+hx(rtLabel())+'. Это игровые деньги: обмен не связан с настоящими счетами.</p><button class="btn gry" id="exR">🔄 Обновить курс</button>'}
+ else if(t==='dep'){h+='<p class="mut">Положи деньги на несколько игровых дней (дни идут после сна) и получи проценты. Досрочно — без процентов.</p><div class="lrow"><input id="depV" type="number" inputmode="numeric" min="100" placeholder="Сумма, '+hx(curSym(c0))+'"></div><div class="vopt">'+DEPS.map((p,i)=>'<button data-dep="'+i+'">'+p[0]+' дн. · +'+(p[1]*100).toFixed(1).replace('.0','').replace('.',',')+'%</button>').join('')+'</div>'+
+  '<div class="sec">МОИ ВКЛАДЫ · '+B.dep.length+'/3</div>'+(B.dep.map(d=>'<div class="card"><div class="ico">🏦</div><div class="tx"><b>'+money(d.v)+' → '+money(d.v*(1+d.r))+'</b><small>до дня '+d.end+' · осталось '+Math.max(0,d.end-S.day)+' дн.</small></div><button class="btn gry sm" data-depc="'+d.id+'">Закрыть</button></div>').join('')||'<p class="mut">Нет активных вкладов</p>')}
+ else if(t==='loan'){h+='<div class="stgrid"><div class="stc"><small>Лимит</small><b>'+money(loanLim())+'</b></div><div class="stc"><small>Долг</small><b>'+money(B.loan)+'</b></div></div><p class="mut">Кредит под 5% в неделю. Проценты добавляются каждые 7 игровых дней. Бери только если уверен, что вернёшь.</p><div class="lrow"><input id="lnV" type="number" inputmode="numeric" min="0" placeholder="Сумма"></div><div class="vopt"><button id="lnTake">💳 ВЗЯТЬ</button><button id="lnPay">✅ ПОГАСИТЬ</button><button id="lnAll">ПОГАСИТЬ ВСЁ</button></div>'}
+ else{h+=(B.hist.map(x=>'<div class="lled"><span>День '+x.d+' · '+hx(x.t)+'</span><b class="'+(x.v<0?'neg':'pos')+'">'+(x.v>0?'+':'')+cfmt(x.v,x.c)+'</b></div>').join('')||'<p class="mut">Операций пока нет</p>')}
+ return h}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ph],[data-phr],[data-phgo],[data-bt],[data-ex],[data-exp],[data-dep],[data-depc],#exGo,#exR,#lnTake,#lnPay,#lnAll');if(!b)return;const d=b.dataset;
+ if(d.ph){if(d.ph==='as')return aPanel();PHN.app=d.ph;if(d.ph==='bank'&&!PHN.bt)PHN.bt='acc';if(d.ph==='fx'||d.ph==='bank')ratesLoad();paintL('Phone');const sb=$('shB');if(sb)sb.scrollTop=0;return}
+ if(d.phr){const p=d.phr.split(':');return phReply(+p[0],+p[1])}
+ if(d.phgo){if(d.phgo==='bank'){PHN.app='bank';PHN.bt='hist';return paintL('Phone')}return setTab(d.phgo)}
+ if(d.bt){PHN.bt=d.bt;if(d.bt==='ex')ratesLoad();return paintL('Phone')}
+ if(d.ex){const p=d.ex.split(':');PHN.ex[p[0]]=p[1];if(PHN.ex.a===PHN.ex.b)PHN.ex[p[0]==='a'?'b':'a']=p[1]==='USD'?S.L.cur==='USD'?'EUR':S.L.cur:'USD';return paintL('Phone')}
+ if(d.exp){const v=accGet(PHN.ex.a||S.L.cur)*(+d.exp)/100;const i=$('exV');if(i)i.value=Math.floor(v*100)/100;return}
+ const num=id=>{const i=$(id);return i?+String(i.value).replace(',','.'):0};
+ if(d.dep)return (bDeposit(+d.dep,num('depV')),paintL('Phone'));
+ if(d.depc)return (bDepClose(+d.depc),paintL('Phone'));
+ if(b.id==='exGo'){bExchange(PHN.ex.a||S.L.cur,PHN.ex.b,num('exV'));return paintL('Phone')}
+ if(b.id==='exR'){ratesLoad(true);return toast('Обновляю курс…')}
+ if(b.id==='lnTake'){bLoan(num('lnV'));return paintL('Phone')}
+ if(b.id==='lnPay'){bRepay(num('lnV'));return paintL('Phone')}
+ if(b.id==='lnAll'){bRepay(S.L.bank.loan);return paintL('Phone')}});
+
+/* ---------- Астра ---------- */
+let aT=0,aLast={},aCD=0;
+function aVoice(k,delay){if(!SET.astra||!SET.astraV)return;setTimeout(()=>say('a_'+k),delay||0)}
+function aEl(){let b=$('astraB');if(b)return b;b=document.createElement('div');b.id='astraB';b.innerHTML='<button id="astraI" aria-label="Астра">'+ASTRA_SVG+'</button><div id="astraT" hidden></div>';document.body.appendChild(b);
+ $('astraI').onclick=()=>{SFX.click&&SFX.click();aPanel()};$('astraT').onclick=()=>{const f=aT&&aT.f;aHide();if(f)f();else aPanel()};aPos();return b}
+function aPos(){const b=$('astraB');if(!b)return;const hd=$('hud')||document.querySelector('.hud,#top');let top=120;if(hd){const r=hd.getBoundingClientRect();if(r.height)top=r.bottom+10}b.style.top=Math.round(top)+'px';b.hidden=!SET.astra||!inGame}
+addEventListener('resize',()=>setTimeout(aPos,200));
+function aBubble(t,f,k,force){if(!SET.astra||!SET.astraT&&!force)return;const now=performance.now();if(k){if(aLast[k]&&now-aLast[k]<(force?0:240000))return;aLast[k]=now}aEl();aPos();const el=$('astraT');el.textContent=t;el.hidden=false;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');clearTimeout(aT&&aT.h);aT={f:f,h:setTimeout(aHide,8000)}}
+function aHide(){const el=$('astraT');if(el)el.hidden=true}
+function aTips(){const L=S.L,t=[];if(S.energy<25)t.push(['tired','😴 Энергия на исходе. Поспи — завтра будет новый день и новые зрители.',()=>{},'tired']);
+ if(S.mood<30)t.push(['food','🍔 Настроение падает. Поешь, а то донатов будет меньше.',()=>{},'food']);
+ if(L.bill.next-S.day<=1&&L.bill.next>=S.day)t.push(['bill','🧾 Скоро счета: примерно '+money(bills().tot)+'. Проверь баланс в банке.',()=>phOpen('bank','acc'),'bill']);
+ if(L.bill.debt>0)t.push(['debt','⚠️ Есть долг по счетам: '+money(L.bill.debt)+'. Он гасится сам, когда появляются деньги.',()=>phOpen('bank','hist')]);
+ if((L.moms||[]).length>=2)t.push(['video','🎬 У нас есть классные моменты со стрима. Давай сделаем из них видео!',()=>setTab('Vid'),'video']);
+ if(tasksReady())t.push(['tasks','📋 Задания выполнены — забери награды!',()=>setTab('Tasks')]);
+ if(phUnread())t.push(['msg','📱 В телефоне непрочитанное: '+phUnread()+'.',()=>phOpen('home'),'msg']);
+ if(L.bank.loan>0&&S.money>L.bank.loan*1.5)t.push(['loan','💳 Денег хватает, чтобы закрыть кредит. Так не будут капать проценты.',()=>phOpen('bank','loan')]);
+ if(S.money>8000&&!L.bank.dep.length&&L.maxL>=3)t.push(['dep','🏦 Свободные деньги можно положить на вклад под проценты.',()=>phOpen('bank','dep')]);
+ if(GAMES[L.trend.g]&&S.game!==L.trend.g)t.push(['trend','📈 Тренд недели — '+GAMES[L.trend.g].n+'. Стримы в ней дадут больше просмотров.',()=>{}]);
+ return t}
+function aTipDay(){const t=aTips().filter(x=>x[0]!=='msg');if(t.length)return pick(t)[1];return pick(['Доброе утро! Сегодня отличный день для стрима ✨','Не забывай реагировать на события в чате — это поднимает репутацию.','Shorts набирают просмотры быстрее, чем длинные видео. Попробуй!','Друзья-блогеры чаще рейдят тех, кто им отвечает. Загляни в сообщения.','Помни: деньги в игре — игровые. Экспериментируй смело!'])}
+function aIdle(){if(!SET.astra||!SET.astraT||!inGame||st||busy||$('modal').classList.contains('on'))return;const t=aTips();if(!t.length)return;const x=t.find(y=>!aLast[y[0]]||performance.now()-aLast[y[0]]>(SET.astraT===1?600000:240000));if(!x)return;aBubble(x[1],x[2],x[0]);if(x[3]&&Math.random()<.6)aVoice(x[3],300)}
+setInterval(()=>{try{aPos();aIdle()}catch(e){}},SET.astraT===1?70000:40000);
+const AQ=[['next','🧭 Что делать дальше?'],['money','💰 Как заработать больше?'],['subs','👥 Как набрать подписчиков?'],['bank','🏦 Как работает банк?'],['prog','📊 Мой прогресс'],['cheer','💙 Подбодри меня'],['me','✨ Расскажи о себе']];
+function aAnswer(k){const L=S.L,l=curL();const nx=Math.min(MAXL,l+1);
+ if(k==='next'){const t=aTips();if(t.length)return t.slice(0,3).map(x=>x[1]).join('\n');if(!st)return 'Всё в порядке! Начинай стрим и реагируй на события в чате — за это растёт репутация.';return 'Сейчас стрим — следи за чатом и отвечай на события.'}
+ if(k==='money')return 'Донаты растут от настроения и харизмы (⚡ Прокачка). С '+UNL.find(u=>u[1]==='contracts')[0]+' уровня приходят рекламные контракты, с 1 000 подписчиков видео приносят доход. Свободные деньги клади на вклад в банке.';
+ if(k==='subs')return 'Тренд недели — '+GAMES[L.trend.g].n+': в нём больше зрителей. Делай Shorts из ярких моментов, отвечай блогерам в телефоне и зови друзей на коллабы. Кликбейт даёт просмотры, но портит репутацию.';
+ if(k==='bank')return 'В Неон Банке можно менять валюту по реальному курсу (с интернетом) с комиссией 1,5%, открывать вклады на 3, 7 и 30 дней и брать кредит под 5% в неделю. Раз в неделю списывается налог 4% с дохода. Всё это игровые деньги.';
+ if(k==='prog'){const tv=(L.vids||[]).reduce((a,v)=>a+v.views,0);return 'Уровень '+l+' ('+rankOf(l)[1]+'). Подписчиков: '+fmt(S.subs)+(l<MAXL?', до '+nx+' уровня ещё '+fmt(Math.max(0,subsFor(nx)-S.subs)):'')+'. Стримов: '+S.stats.streams+'. Баланс: '+money(S.money)+'. Просмотров видео: '+big(tv)+'. Репутация: '+Math.round(L.rep)+'/100.'}
+ if(k==='cheer'){aVoice('cheer');return pick(['Не сдавайся! Каждый большой стример начинал с нуля 💙','Ты уже сделал '+S.stats.streams+' стримов. Это больше, чем у многих!','Плохой эфир — это просто опыт. Следующий будет лучше.','Я в тебя верю. Погнали!'])}
+ if(k==='me')return 'Я Астра — твоя помощница. Слежу за чатом, напоминаю про сон, еду и счета, подсказываю, что делать дальше. Я игровой персонаж и отвечаю по подсказкам игры — это не настоящая нейросеть, интернет мне не нужен.';
+ return ''}
+function aFree(q){q=q.toLowerCase();const m=[[/привет|здрав|хай/,()=>'Привет, '+S.nick+'! Чем помочь?'],[/спасиб/,()=>'Всегда пожалуйста 💙'],[/деньг|заработ|донат|доход/,()=>aAnswer('money')],[/подпис|зрител|расти|популяр/,()=>aAnswer('subs')],[/банк|вклад|кредит|курс|валют|обмен|налог/,()=>aAnswer('bank')],[/устал|энерг|сон|спать/,()=>'Энергия '+Math.round(S.energy)+'%. '+(S.energy<40?'Пора поспать — кнопка «ПОСПАТЬ».':'Пока хватает, можно стримить.')],[/еда|голод|есть|настро/,()=>'Настроение '+Math.round(S.mood)+'%. '+(S.mood<50?'Поешь или купи что-то в магазине мебели.':'Всё отлично!')],[/видео|шортс|shorts|ролик/,()=>'Отмечай моменты со стримов в разделе «Видео и Shorts». 1 момент — Shorts, 2–4 — длинное видео.'],[/друз|блогер|коллаб|баттл/,()=>'Пиши блогерам в телефоне. Друзья (отношения 30+) соглашаются на коллаб, соперники — на баттл.'],[/уров|прогрес|стат/,()=>aAnswer('prog')],[/груст|плох|не получ|бросить|сдаться/,()=>aAnswer('cheer')],[/что делать|дальше|помоги|совет/,()=>aAnswer('next')],[/кто ты|астра|о себе/,()=>aAnswer('me')]];
+ for(const x of m)if(x[0].test(q))return x[1]();return 'Я пока не знаю ответа на это 🙈 Спроси про деньги, подписчиков, банк, видео, друзей или что делать дальше.'}
+function aPanel(){const L=L38();const first=!L.as.met;if(first){L.as.met=1;aVoice('greet',200)}
+ modal('<div class="lev apan"><div class="aav">'+ASTRA_SVG+'</div><h2>Астра <i class="npc">помощница</i></h2><div id="aAns" class="aAns">'+(first?'Привет! Я Астра, твоя помощница. Буду подсказывать и болеть за тебя на каждом стриме ✨':'Чем помочь, '+hx(S.nick)+'?')+'</div><div class="aq">'+AQ.map(q=>'<button data-aq="'+q[0]+'">'+q[1]+'</button>').join('')+'</div><div class="lrow"><input id="aIn" maxlength="80" placeholder="Напиши Астре…"><button class="btn grn" id="aSend">➤</button></div><p class="mut" style="font-size:11px">Астра — игровой персонаж с готовыми ответами, а не настоящий ИИ.</p><button class="btn gry" id="mOk">ЗАКРЫТЬ</button>');
+ const show=t=>{const el=$('aAns');if(el){el.textContent=t;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}L.as.n++;L.cnt.astra=(L.cnt.astra||0)+1;LachCheck()};
+ QA('[data-aq]').forEach(b=>b.onclick=()=>show(aAnswer(b.dataset.aq)));const go=()=>{const i=$('aIn');if(!i||!i.value.trim())return;show(aFree(i.value.trim()));i.value=''};$('aSend').onclick=go;$('aIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};const ok=$('mOk');if(ok)ok.onclick=closeModal}
+
+/* ---------- Астра на стриме ---------- */
+const AST={hi:['Я слежу за чатом, удачного эфира! ✨','Погнали! Чат уже собирается 💙'],hot:['Чат в огне! Так держать 🔥','Зрители в восторге!','Вот это атмосфера!'],low:['Чату скучновато… попробуй ответить кому-нибудь 💬','Может, сменим тему? Чат притих'],troll:['Тролля не кормим 😌','Спокойно, я за ним присмотрю'],big:['Вот это донат! 😱','Огромное спасибо донатеру! 💸'],gen:['Не забудь поблагодарить за подписки!','Отличный момент для Shorts 🎬','Пейте воду, стример тоже человек 💧','Как вам эфир? Пишите в чат!']};
+function aChat(t){if(!SET.astra)return;chat('✨ Астра',t,'as')}
+const _Lstart38=Lstart;Lstart=function(){_Lstart38();if(st&&st.L){st.L.aNext=rint(18,30);if(SET.astra){setTimeout(()=>{if(st)aChat(pick(AST.hi))},2500);aVoice('start',4200)}}};
+const _Ltick38=Ltick;Ltick=function(){_Ltick38();const x=st&&st.L;if(!x||!SET.astra)return;x.aNext=(x.aNext||20)-1;if(x.aNext<=0){x.aNext=rint(22,38);const v=x.vibe==null?50:x.vibe;aChat(pick(v>72?AST.hot:v<30?AST.low:AST.gen))}};
+const _sitShow38=sitShow;sitShow=function(k,x){const was=sitCur;_sitShow38(k,x);if(!was&&sitCur&&k==='troll'&&SET.astra&&Math.random()<.6){setTimeout(()=>aChat(pick(AST.troll)),1500);aVoice('troll',1800)}};
+const _say38=say;say=function(k,f){_say38(k,f);if(!SET.astra||k.indexOf('a_')===0)return;if(k==='donbig'){setTimeout(()=>aChat(pick(AST.big)),1800);aVoice('big',3600)}else if(k==='sub'&&Math.random()<.25)aVoice('sub',3000);else if(k==='don'&&Math.random()<.15)aVoice('don',3000)};
+const _Lend38=Lend;Lend=function(s,dm,ds,pk){_Lend38(s,dm,ds,pk);if(SET.astra){aVoice('end',3500);setTimeout(()=>{if((S.L.moms||[]).length>=2)aBubble('🎬 Со стрима есть моменты для видео! Нажми, чтобы смонтировать.',()=>setTab('Vid'),'video',true);else aBubble('👏 Хороший стрим! Отдохни, а я посчитаю статистику.',null,'end',true)},6000)}};
+const _Llvl38=Llvl;Llvl=function(l){const up=l>S.L.maxL;_Llvl38(l);if(up&&SET.astra)aVoice('lvl',2600)};
+const _Lday38=Lday;Lday=function(){L38();bDay();phDay();_Lday38()};
+
+/* ---------- настройки Астры ---------- */
+const _set38=PAINT.Set;PAINT.Set=function(){const h=_set38();const seg=(k,o)=>'<div class="seg">'+o.map(x=>'<button data-ast="'+k+':'+x[0]+'" class="'+(SET[k]===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>';
+ return '<div class="sec">✨ АСТРА — ПОМОЩНИЦА</div>'+seg('astra',[[1,'ВКЛ'],[0,'ВЫКЛ']])+'<div class="sec">ГОЛОС АСТРЫ</div>'+seg('astraV',[[1,'ВКЛ'],[0,'ВЫКЛ']])+'<div class="sec">ПОДСКАЗКИ</div>'+seg('astraT',[[2,'ЧАСТО'],[1,'РЕДКО'],[0,'ВЫКЛ']])+h};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ast]');if(!b)return;const p=b.dataset.ast.split(':');SET[p[0]]=+p[1];setSave();aPos();if(!SET.astra)aHide();paintL('Set')});
+
+/* ---------- задания и достижения ---------- */
+TT.fx={e:'fx',d:()=>'Обменяй валюту в банке',f:()=>1,bin:1,mk:()=>({n:1})};
+TT.rp={e:'reply',d:p=>'Ответь на '+p.n+' сообщени'+(p.n>1?'я':'е')+' в телефоне',f:()=>1,mk:m=>({n:m>1?5:2})};
+(function(){const C=ACAT;if(ACHL.find(a=>a.id==='as1'))return;const c=k=>()=>S.L.cnt[k]||0;
+ A('as1',C[3],'✨','Знакомство','Поговори с Астрой',c('astra'),1,0);A('as2',C[3],'💬','Лучшие подруги','Задай Астре 25 вопросов',c('astra'),25,1);
+ A('ph1',C[3],'📱','На связи','Ответь на 10 сообщений',c('reply'),10,0);A('ph2',C[3],'🤳','Душа компании','Ответь на 100 сообщений',c('reply'),100,2);
+ A('bk1',C[2],'💱','Валютчик','Обменяй валюту',c('fx'),1,0);A('bk2',C[2],'🌐','Трейдер','Сделай 30 обменов',c('fx'),30,2);
+ A('bk3',C[2],'🏦','Вкладчик','Открой вклад',c('dep'),1,0);A('bk4',C[2],'💎','Проценты капают','Получи проценты по 10 вкладам',c('depOk'),10,2);
+ A('bk5',C[2],'✅','Чистая история','Погаси кредит полностью',c('loanOk'),1,1)})();
+const _bEx=bExchange;bExchange=function(a,b,v){const n=(S.L.cnt.fx||0);_bEx(a,b,v);if((S.L.cnt.fx||0)>n)Lemit('fx',{})};
+const _phR=phReply;phReply=function(id,i){const n=S.L.cnt.reply||0;_phR(id,i);if((S.L.cnt.reply||0)>n)Lemit('reply',{})};
+
+/* ---------- что нового ---------- */
+function newsModal(){const k='streamer3d_seen';let s='';try{s=localStorage.getItem(k)||''}catch(e){}if(s===GAME_VER)return;try{localStorage.setItem(k,GAME_VER)}catch(e){}if(!s&&!(S.stats&&S.stats.streams))return;
+ modal('<div class="lev"><div class="aav">'+ASTRA_SVG+'</div><h2>Обновление '+GAME_VER+'</h2><div class="wn">✨ <b>Астра</b> — помощница: подсказки, голос, комментарии на стриме, ответы на вопросы<br>📱 <b>Телефон</b> — сообщения от блогеров, почта, новости, календарь<br>🏦 <b>Неон Банк</b> — валютные счета, обмен по реальному курсу, вклады, кредит, налог<br>🏆 9 новых достижений и 2 вида заданий</div><button class="btn grn" id="wnGo">ПОЗНАКОМИТЬСЯ С АСТРОЙ</button><button class="btn gry" id="mOk">ПОЗЖЕ</button></div>');
+ $('wnGo').onclick=()=>{closeModal();aPanel()};const ok=$('mOk');if(ok)ok.onclick=closeModal}
+let a38=false;setInterval(()=>{if(!inGame||a38||!S.L)return;a38=true;L38();aEl();aPos();ratesLoad();setTimeout(()=>{if(!$('modal').classList.contains('on'))newsModal()},2500);if(!S.L.as.met&&SET.astra)setTimeout(()=>aBubble('👋 Привет! Я Астра, твоя помощница. Нажми на меня!',()=>aPanel(),'hello',true),5000)},1000);
+setInterval(()=>{const b=$('astraB');if(b)b.hidden=!SET.astra||!inGame},1500);
+document.addEventListener('click',e=>{if(e.target.closest('[data-lgo="Phone"]'))PHN.app='home'},true);
 
 appEl.remove();
 load();lastLvl=lvl(S.subs);paintGames();hud();$('inNick').value=hasSave?S.nick:'';$('bCont').disabled=!hasSave;
