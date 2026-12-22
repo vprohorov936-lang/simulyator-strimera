@@ -997,7 +997,7 @@ function importSave(file){const r=new FileReader();r.onload=()=>{try{const j=JSO
 function wxPick(){const m=new Date().getMonth(),r=Math.random();return (m===11||m<2)?(r<.4?'snow':r<.5?'rain':'clear'):(r<.3?'rain':'clear')}
 function wxApply(){if(W&&W.weather)W.weather(S.L.wx||'clear')}
 
-window.__saveNow=()=>{try{save()}catch(e){}};const GAME_VER='3.8';
+window.__saveNow=()=>{try{save()}catch(e){}};const GAME_VER='3.8.1';
 
 /* ================== V3.7: СТРИМЫ 2.0, ВИДЕО И SHORTS, 36 БЛОГЕРОВ, ВНЕШНОСТЬ ================== */
 /* ---------- зрители с характерами и живой чат ---------- */
@@ -1151,7 +1151,7 @@ let lastSits=0;const _emit=Lemit;Lemit=function(e,d){if(e==='stream'&&d)d.sits=l
 /* ================== V3.8: АСТРА, ТЕЛЕФОН И БАНК ================== */
 Object.assign(VOXF,{a_greet:['a_greet'],a_start:['a_start'],a_don:['a_don'],a_big:['a_big'],a_tired:['a_tired'],a_food:['a_food'],a_bill:['a_bill'],a_video:['a_video'],a_lvl:['a_lvl'],a_end:['a_end'],a_msg:['a_msg'],a_bank:['a_bank'],a_cheer:['a_cheer'],a_rate:['a_rate'],a_troll:['a_troll'],a_sub:['a_sub']});
 if(SET.astra==null)SET.astra=1;if(SET.astraV==null)SET.astraV=1;if(SET.astraT==null)SET.astraT=2;
-const ASTRA_SVG='<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="asBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16244a"/><stop offset="1" stop-color="#070b18"/></linearGradient><linearGradient id="asH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2f7a"/><stop offset="1" stop-color="#1b1640"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="url(#asBg)"/><path d="M12 58c1-16 6-30 20-31s19 15 20 31z" fill="url(#asH)"/><path d="M17 64c2-9 8-13 15-13s13 4 15 13z" fill="#2bb8e8"/><ellipse cx="32" cy="33" rx="12" ry="13.5" fill="#f4d3bf"/><path d="M19 33c-1-12 5-19 13-19s15 6 13 19c-2-6-6-10-13-10-5 3-9 6-13 10z" fill="url(#asH)"/><path d="M40 17c4 3 6 9 5 16-1-4-3-7-5-9z" fill="#2bb8e8" opacity=".9"/><ellipse cx="27" cy="35" rx="2.2" ry="2.8" fill="#1b1f3a"/><ellipse cx="37" cy="35" rx="2.2" ry="2.8" fill="#1b1f3a"/><circle cx="27.8" cy="34" r=".8" fill="#fff"/><circle cx="37.8" cy="34" r=".8" fill="#fff"/><path d="M29 41.5q3 2.2 6 0" stroke="#c76a6a" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M46 14l1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z" fill="#ffd166"/></svg>';
+const ASTRA_SVG='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#101b3c"/><path d="M12 58c1-16 6-30 20-31s19 15 20 31z" fill="#6a4fd8"/><path d="M17 64c2-9 8-13 15-13s13 4 15 13z" fill="#2bb8e8"/><ellipse cx="32" cy="33" rx="12" ry="13.5" fill="#f4d3bf"/><path d="M19 33c-1-12 5-19 13-19s15 6 13 19c-2-6-6-10-13-10-5 3-9 6-13 10z" fill="#6a4fd8"/><path d="M40 17c4 3 6 9 5 16-1-4-3-7-5-9z" fill="#2bb8e8" opacity=".9"/><ellipse cx="27" cy="35" rx="2.2" ry="2.8" fill="#1b1f3a"/><ellipse cx="37" cy="35" rx="2.2" ry="2.8" fill="#1b1f3a"/><circle cx="27.8" cy="34" r=".8" fill="#fff"/><circle cx="37.8" cy="34" r=".8" fill="#fff"/><path d="M29 41.5q3 2.2 6 0" stroke="#c76a6a" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M46 14l1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z" fill="#ffd166"/></svg>';
 
 /* ---------- состояние ---------- */
 function L38(){const L=S.L;if(!L.as)L.as={met:0,n:0};if(!L.ph)L.ph={msg:[],mail:[],mid:1};if(!L.bank)L.bank={acc:{},dep:[],loan:0,hist:[],inc:0,taxD:S.day,dr:{},did:1,on:0};return L}
@@ -1340,7 +1340,7 @@ const _bEx=bExchange;bExchange=function(a,b,v){const n=(S.L.cnt.fx||0);_bEx(a,b,
 const _phR=phReply;phReply=function(id,i){const n=S.L.cnt.reply||0;_phR(id,i);if((S.L.cnt.reply||0)>n)Lemit('reply',{})};
 
 /* ---------- что нового ---------- */
-function newsModal(){const k='streamer3d_seen';let s='';try{s=localStorage.getItem(k)||''}catch(e){}if(s===GAME_VER)return;try{localStorage.setItem(k,GAME_VER)}catch(e){}if(!s&&!(S.stats&&S.stats.streams))return;
+function newsModal(){const k='streamer3d_seen';let s='';try{s=localStorage.getItem(k)||''}catch(e){}if(s.slice(0,3)===GAME_VER.slice(0,3))return;try{localStorage.setItem(k,GAME_VER)}catch(e){}if(!s&&!(S.stats&&S.stats.streams))return;
  modal('<div class="lev"><div class="aav">'+ASTRA_SVG+'</div><h2>Обновление '+GAME_VER+'</h2><div class="wn">✨ <b>Астра</b> — помощница: подсказки, голос, комментарии на стриме, ответы на вопросы<br>📱 <b>Телефон</b> — сообщения от блогеров, почта, новости, календарь<br>🏦 <b>Неон Банк</b> — валютные счета, обмен по реальному курсу, вклады, кредит, налог<br>🏆 9 новых достижений и 2 вида заданий</div><button class="btn grn" id="wnGo">ПОЗНАКОМИТЬСЯ С АСТРОЙ</button><button class="btn gry" id="mOk">ПОЗЖЕ</button></div>');
  $('wnGo').onclick=()=>{closeModal();aPanel()};const ok=$('mOk');if(ok)ok.onclick=closeModal}
 let a38=false;setInterval(()=>{if(!inGame||a38||!S.L)return;a38=true;L38();aEl();aPos();ratesLoad();setTimeout(()=>{if(!$('modal').classList.contains('on'))newsModal()},2500);if(!S.L.as.met&&SET.astra)setTimeout(()=>aBubble('👋 Привет! Я Астра, твоя помощница. Нажми на меня!',()=>aPanel(),'hello',true),5000)},1000);
@@ -2205,9 +2205,12 @@ function lifeFrame(dt,t){
 
 /* ---- внешний вид героя: цвет одежды/волос по маске + аксессуары ---- */
 const LOOK={u:null,cur:null,acc:{}};
+LOOK.uv=String((T.ShaderChunk&&T.ShaderChunk.map_fragment)||'').indexOf('vMapUv')>=0?'vMapUv':'vUv';
+/* защита: если видеочип не принял шейдер цвета одежды — показать стримера без перекраски, а если и так не вышло — обычного персонажа */
+LOOK.fail=0;if(renderer.debug)renderer.debug.onShaderError=(gl,pr,vs,fs)=>{let lg='';try{lg=gl.getShaderInfoLog(fs)||gl.getProgramInfoLog(pr)||''}catch(e){}console.warn('shader',lg);if(!HERO.r||LOOK.busy)return;LOOK.busy=true;setTimeout(()=>{LOOK.busy=false;LOOK.fail++;if(LOOK.fail===1)HERO.r.meshes.forEach(m=>{m.material.onBeforeCompile=()=>{};m.material.needsUpdate=true});else if(LOOK.fail===2)heroShow(false)},0)};
 function lookInit(){if(LOOK.u||!HERO.r)return;const im=new Image();const tx=new T.Texture(im);tx.flipY=false;im.onload=()=>{tx.needsUpdate=true};im.src='hero_mask.png';
  const U={uMask:{value:tx},uC1:{value:new T.Color(1,1,1)},uC2:{value:new T.Color(1,1,1)},uC3:{value:new T.Color(1,1,1)},uE:{value:new T.Vector3(0,0,0)}};LOOK.u=U;
- HERO.r.meshes.forEach(m=>{const mat=m.material;if(!mat||!mat.map)return;mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);const uv=sh.fragmentShader.indexOf('vMapUv')>=0?'vMapUv':'vUv';
+ HERO.r.meshes.forEach(m=>{const mat=m.material;if(!mat||!mat.map)return;mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);const uv=LOOK.uv;
   sh.fragmentShader='uniform sampler2D uMask;uniform vec3 uC1;uniform vec3 uC2;uniform vec3 uC3;uniform vec3 uE;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 mk=texture2D(uMask,'+uv+').rgb*uE;float lu=dot(diffuseColor.rgb,vec3(.3,.59,.11));float k=clamp(lu/0.16,0.,2.4)*0.55;diffuseColor.rgb=mix(diffuseColor.rgb,uC1*k,mk.r);diffuseColor.rgb=mix(diffuseColor.rgb,uC2*k,mk.g);diffuseColor.rgb=mix(diffuseColor.rgb,uC3*k,mk.b);}')};mat.needsUpdate=true});
  const hb=HERO.b.head,hj=HERO.Jn('head');if(!hb)return;
  const gl=new T.Group();gl.position.set(0,1.684,-.109).sub(hj);hb.add(gl);const fr=M(0x101114,{metalness:.6,roughness:.3}),lens=new T.MeshStandardMaterial({color:0x07080c,roughness:.08,metalness:.4,transparent:true,opacity:.78});
